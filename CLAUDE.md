@@ -6,7 +6,7 @@ Hacker-Hunter is a Turkish-language, terminal-based hacking adventure game ("Vig
 
 ## Commands
 
-Python 3 with one dependency, Textual (pinned in `requirements.txt`, installed in `.venv`). There is no build step or linter.
+Python 3.9+ with one dependency, Textual (pinned in `requirements.txt`, installed in `.venv`). There is no build step or linter.
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt

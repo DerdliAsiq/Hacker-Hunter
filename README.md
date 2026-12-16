@@ -4,7 +4,7 @@ Terminalde oynanan, Türkçe bir hacking macerası: **Vigilante: Network**. Tam 
 
 ## Kurulum
 
-Python 3 gerekir. Bir kez:
+Python 3.9 veya üstü gerekir. Bir kez:
 
 ```bash
 python3 -m venv .venv
