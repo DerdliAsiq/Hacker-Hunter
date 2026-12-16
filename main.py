@@ -53,6 +53,7 @@ def oyun_dongusu(baslangic_bolumu, baslangic_alt_bolumu):
                 durum_bolum, durum_alt_bolum = bolum_3.baslat(durum_alt_bolum)
                 
             elif durum_bolum == 99: # 99 kodu oyunun tamamen bittiği senaryo için ayrılmıştır
+                yeni_oyun_baslat() # Kayıt silinir; yoksa "Devam Et" son seçimi yeniden oynatır
                 ekran_temizle()
                 yavas_yaz("\n=============================================", MAGENTA, 0.01)
                 yavas_yaz(" VIGILANTE PROTOKOLÜ BAŞARIYLA TAMAMLANDI", MAGENTA, 0.01)
