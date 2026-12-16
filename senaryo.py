@@ -7,6 +7,8 @@ Böylece aynı motor hem terminalden hem tarayıcıdan sürülebilir.
 import json
 import os
 
+import gorsel
+
 from motor import YESIL, KIRMIZI, SARI, MAVI, BEYAZ, CYAN, MAGENTA, KALIN
 
 RENKLER = {
@@ -19,6 +21,7 @@ DIL = "tr"
 SON = 99
 TEKRAR = "tekrar"        # içinde bulunulan komut istemine geri dön
 BASARISIZ = "basarisiz"  # alt bölümü baştan oynat
+ORTAK_KOMUTLAR = ("ipucu", "envanter", "harita")  # parola dışında her istemde çalışır
 
 
 def bolum_dosyasi(bolum):
@@ -54,18 +57,41 @@ def uyuyor(kosul, komut):
     return len(komut.split()) >= kosul["kelime"]
 
 
-def komut_istemi(adim):
+def envanter_goster():
+    ogeler = yield ("envanter_listesi",)
+    satirlar = [f"• {oge}" for oge in ogeler] or ["Henüz ipucu toplanmadı."]
+    yield "bas", f"{CYAN}{gorsel.kart('ENVANTER', satirlar)}{BEYAZ}"
+
+
+def harita_goster(durum):
+    yield "bas", f"{CYAN}{gorsel.kart('AĞ HARİTASI', durum.get('harita', ['Henüz harita yok.']))}{BEYAZ}"
+
+
+def komut_istemi(adim, durum):
     istem = metin(adim["sor"]) if adim.get("duz") else f"{SARI}\n{adim['sor']} {BEYAZ}"
+    ipucu_sayisi = 0
     while True:
-        yield from calistir(adim.get("once", []))
+        yield from calistir(adim.get("once", []), durum)
         komut = yield "girdi", istem
         if not adim.get("ham"):
             komut = komut.strip()
+            ortak = komut.replace("İ", "i").lower()
+            if ortak in ORTAK_KOMUTLAR:
+                if ortak == "envanter":
+                    yield from envanter_goster()
+                elif ortak == "harita":
+                    yield from harita_goster(durum)
+                else:
+                    ipuclari = adim["ipucu"]
+                    sira = min(ipucu_sayisi, len(ipuclari) - 1)
+                    yield "bas", f"{SARI}\n İpucu {sira + 1}/{len(ipuclari)}: {metin(ipuclari[sira])}{BEYAZ}"
+                    ipucu_sayisi += 1
+                continue
             if not adim.get("buyuk_kucuk"):
                 komut = komut.lower()
 
         secenek = next((s for s in adim["secenekler"] if uyuyor(s["kosul"], komut)), None)
-        sonuc = yield from calistir(secenek.get("adimlar", []) if secenek else adim["yanlis"])
+        sonuc = yield from calistir(secenek.get("adimlar", []) if secenek else adim["yanlis"], durum)
         if secenek is None:
             if adim.get("tek_sefer"):
                 return TEKRAR
@@ -73,7 +99,7 @@ def komut_istemi(adim):
             return sonuc
 
 
-def calistir(adimlar):
+def calistir(adimlar, durum):
     """Adımları sırayla işler; TEKRAR veya BASARISIZ görürse onu döndürür."""
     for adim in adimlar:
         if "yaz" in adim:
@@ -81,9 +107,19 @@ def calistir(adimlar):
         elif "bas" in adim:
             yield "bas", boya(metin(adim["bas"]))
         elif "sor" in adim:
-            sonuc = yield from komut_istemi(adim)
+            sonuc = yield from komut_istemi(adim, durum)
             if sonuc:
                 return sonuc
+        elif "kart" in adim:
+            kutu = gorsel.kart(metin(adim["kart"]), [metin(s) for s in adim["satirlar"]])
+            yield "bas", f"{renkli(adim.get('renk', 'BEYAZ'))}{kutu}{BEYAZ}"
+        elif "panel" in adim:
+            ogeler = yield ("envanter_listesi",)
+            p = adim["panel"]
+            kutu = gorsel.panel(metin(p["baslik"]), metin(p["hedef"]), metin(p["baglanti"]), len(ogeler))
+            yield "bas", f"{CYAN}{kutu}\n Komutlar: {' · '.join(ORTAK_KOMUTLAR)}{BEYAZ}\n"
+        elif "harita" in adim:
+            durum["harita"] = metin(adim["harita"]).split("\n")
         elif "enter" in adim:
             yield ("enter",)
         elif "temizle" in adim:
@@ -115,7 +151,7 @@ def oyna(bolum, alt_bolum):
         if not 1 <= alt_bolum <= len(alt_bolumler):
             alt_bolum = 1
 
-        if (yield from calistir(alt_bolumler[alt_bolum - 1])) == BASARISIZ:
+        if (yield from calistir(alt_bolumler[alt_bolum - 1], {})) == BASARISIZ:
             continue
         if alt_bolum < len(alt_bolumler):
             alt_bolum += 1

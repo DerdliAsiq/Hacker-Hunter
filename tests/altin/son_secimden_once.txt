@@ -1,5 +1,14 @@
 <TEMIZLE>
-[94m[--- BÖLÜM 1.1: KEŞİF VE OSINT ---][0m
+[96m  ┌──────┐   ┌──────┐
+  │ ▪▪▪▪ │───│ ▪▪▪▪ │   S E N T I N U S
+  │ ▪▪▪▪ │   │ ▪▪▪▪ │   veri merkezi
+  └──────┘   └──────┘[0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 1.1 · KEŞİF             HEDEF: 192.168.45.10 ║
+║ ENVANTER: 0                        BAĞLANTI: gizli ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mSaat gece 02:00. Monitörün yaydığı mavi ışık odanı aydınlatıyor.[0m
 [0mHedef: 'Sentinus Teknoloji'. Milyonlarca insanın mahrem verilerini yasadışı yollarla[0m
 [0mkaranlık ağdaki tüccarlara satan bu veri şirketini ifşa etmek üzeresin.[0m
@@ -12,28 +21,24 @@
 [96m[*] Sentinus Teknoloji ağ geçidi taranmayı bekliyor...[0m
 
 Gerçek bir terminal komutu girerek hedefi taramalısın:
- İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)
 [93m
 root@vigilante:~/sentinus# [0mmerhaba
 [91m
-[-] Geçersiz komut veya hedef IP uyuşmuyor. 'nmap -sS -f 192.168.45.10' deneyebilirsin.[0m
+[-] Geçersiz komut veya hedef IP uyuşmuyor. (Takılırsan 'ipucu' yaz.)[0m
 
 Gerçek bir terminal komutu girerek hedefi taramalısın:
- İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)
 [93m
 root@vigilante:~/sentinus# [0mnmap 10.0.0.1
 [91m
-[-] Geçersiz komut veya hedef IP uyuşmuyor. 'nmap -sS -f 192.168.45.10' deneyebilirsin.[0m
+[-] Geçersiz komut veya hedef IP uyuşmuyor. (Takılırsan 'ipucu' yaz.)[0m
 
 Gerçek bir terminal komutu girerek hedefi taramalısın:
- İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)
 [93m
 root@vigilante:~/sentinus# [0mnmap192.168.45.10
 [91m
 [!] Eksik veya yanlış tarama parametresi! Doğru bayrakları kullandığından emin ol.[0m
 
 Gerçek bir terminal komutu girerek hedefi taramalısın:
- İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)
 [93m
 root@vigilante:~/sentinus# [0mnmap -A -T4 192.168.45.10
 [91m
@@ -43,22 +48,27 @@ root@vigilante:~/sentinus# [0mnmap -A -T4 192.168.45.10
 [0m
 
 Gerçek bir terminal komutu girerek hedefi taramalısın:
- İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)
 [93m
 root@vigilante:~/sentinus# [0m  NMAP -sS -f 192.168.45.10  
 [96m
 [+] Komut işleniyor...[0m
 [93mSessiz SYN Taraması Gerçekleştiriliyor [####################] TAMAMLANDI[0m
 [92m[+] Sessiz tarama başarıyla tamamlandı. Güvenlik duvarı baypas edildi.[0m
-[96m[+] İki kritik port açık tespit edildi:[0m
-[0m    -> Port 22 (SSH - Uzaktan Yönetim)[0m
-[0m    -> Port 445 (SMB - Paylaşım Dosya Servisi)[0m
+[96m┌─ TARAMA SONUCU · 192.168.45.10 ────────────────────┐
+│ 22/tcp    açık   SSH (Uzaktan Yönetim)             │
+│ 445/tcp   açık   SMB (Paylaşım Dosya Servisi)      │
+└────────────────────────────────────────────────────┘[0m
 [96m
 [Devam etmek için ENTER'a bas]...[0m
 <TEMIZLE>
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 1.2)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 1.2: İÇERİ SIZMA (EXPLOITATION) ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 1.2 · SIZMA             HEDEF: 192.168.45.10 ║
+║ ENVANTER: 0                        BAĞLANTI: gizli ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mPortlar açık ancak SSH kapısı şifre istiyor. Doğrudan kaba kuvvet (brute-force)[0m
 [0mdenemek gürültülü olur. Sabri'nin tembelliklerinden birini yakalamalısın.[0m
 [96m
@@ -76,13 +86,11 @@ root@vigilante:~/sentinus# [0m  NMAP -sS -f 192.168.45.10
 <TEMIZLE>
 
 Paylaşımın içindesin. Dosyaları listelemek için komut gir:
- İpucu: smbclient komutları veya doğrudan dosya okuma komutları kullanabilirsin (Örn: ls veya cat sabri_notlar.txt)
 [93m
 root@vigilante:~/sentinus/smb# [0mxyz
-[91m[-] Geçersiz komut. 'ls' ile dosyaları listeleyebilirsin.[0m
+[91m[-] Geçersiz komut. Önce paylaşımda neler olduğuna bak.[0m
 
 Paylaşımın içindesin. Dosyaları listelemek için komut gir:
- İpucu: smbclient komutları veya doğrudan dosya okuma komutları kullanabilirsin (Örn: ls veya cat sabri_notlar.txt)
 [93m
 root@vigilante:~/sentinus/smb# [0mls
 
@@ -91,7 +99,6 @@ Paylaşımdaki dosyalar:
  - sabri_notlar.txt
 
 Paylaşımın içindesin. Dosyaları listelemek için komut gir:
- İpucu: smbclient komutları veya doğrudan dosya okuma komutları kullanabilirsin (Örn: ls veya cat sabri_notlar.txt)
 [93m
 root@vigilante:~/sentinus/smb# [0mcat SABRI_NOTLAR.txt
 [96m
@@ -106,7 +113,6 @@ root@vigilante:~/sentinus/smb# [0mcat SABRI_NOTLAR.txt
 [Devam etmek için ENTER'a bas]...[0m
 <TEMIZLE>
 [0mŞimdi elde ettiğin kimlik bilgileriyle SSH üzerinden sunucuya bağlanmalısın.[0m
-[96mİpucu: ssh sabri@192.168.45.10 komutunu kullan.[0m
 [93m
 root@vigilante:~/sentinus# [0mssh root@192.168.45.10
 [91m[-] Geçersiz komut. Doğru SSH komutunu gir.[0m
@@ -128,7 +134,12 @@ Parola: 123456
 <TEMIZLE>
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 1.3)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 1.3: YETKİ YÜKSELTME VE İFŞA ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 1.3 · YETKİ            HEDEF: sentinus-srv01 ║
+║ ENVANTER: 2                  BAĞLANTI: SSH (sabri) ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mSisteme 'sabri' kullanıcısı olarak sızdın ancak asıl veritabanı yedeği[0m
 [0m('/root/sentinus_master_dump.sql') yalnızca Root yetkisi olanlarca okunabilir.[0m
 [0mİçeride doğru terminal komutlarıyla keşif yapman ve yetki yükseltmen gerekiyor.[0m
@@ -137,20 +148,23 @@ Parola: 123456
 <TEMIZLE>
 
 Sistemdesin. Yetki yükseltmek veya keşif yapmak için komut gir:
- İpucu: sudo yapılandırmalarını kontrol etmek için 'sudo -l' yazabilirsin.
 [93m
 sabri@sentinus-srv01:~$ [0mwhoami
-[91m[-] Bilinmeyen komut. 'sudo -l' ile yetkilerini kontrol etmeyi dene.[0m
+[91m[-] Bilinmeyen komut. Önce hangi yetkilere sahip olduğunu öğren.[0m
 
 Sistemdesin. Yetki yükseltmek veya keşif yapmak için komut gir:
- İpucu: sudo yapılandırmalarını kontrol etmek için 'sudo -l' yazabilirsin.
 [93m
 sabri@sentinus-srv01:~$ [0mgcc exploit.c
 [91m
 [!] Derleme sırasında GCC hata verdi ve sistem çekirdeği panikledi (Kernel Panic).[0m
 [91m[!] SOC alarmları patladı. Güvenlik ekibi oturumunu sonlandırdı. Başa dönüyorsun.[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 1.3: YETKİ YÜKSELTME VE İFŞA ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 1.3 · YETKİ            HEDEF: sentinus-srv01 ║
+║ ENVANTER: 2                  BAĞLANTI: SSH (sabri) ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mSisteme 'sabri' kullanıcısı olarak sızdın ancak asıl veritabanı yedeği[0m
 [0m('/root/sentinus_master_dump.sql') yalnızca Root yetkisi olanlarca okunabilir.[0m
 [0mİçeride doğru terminal komutlarıyla keşif yapman ve yetki yükseltmen gerekiyor.[0m
@@ -159,22 +173,23 @@ sabri@sentinus-srv01:~$ [0mgcc exploit.c
 <TEMIZLE>
 
 Sistemdesin. Yetki yükseltmek veya keşif yapmak için komut gir:
- İpucu: sudo yapılandırmalarını kontrol etmek için 'sudo -l' yazabilirsin.
 [93m
 sabri@sentinus-srv01:~$ [0msudo -l
 [96m
 [+] 'sudo -l' komutu çalıştırılıyor...[0m
 [0mEkranda beliren yapılandırma:[0m
-[96mMatching Defaults entries for sabri on sentinus-srv01:[0m
-[96m    env_reset, mail_badpass, secure_path=/usr/local/sbin:/usr/local/bin[0m
-[96mUser sabri may run the following commands on sentinus-srv01:[0m
-[92m[1m    (ALL : ALL) NOPASSWD: ALL[0m
+[96m┌─ sudo -l ────────────────────────────────────────────────────┐
+│ Matching Defaults entries for sabri on sentinus-srv01:       │
+│     env_reset, mail_badpass, secure_path=/usr/local/bin      │
+│ User sabri may run the following commands on sentinus-srv01: │
+│     (ALL : ALL) NOPASSWD: ALL                                │
+└──────────────────────────────────────────────────────────────┘[0m
 [92m
 [+] İnanılmaz! Sabri kendi hesabına şifresiz root yetkisi vermiş![0m
-[96mŞimdi root yetkisini almak için terminale komut gir (İpucu: sudo su)[0m
+[96mŞimdi root yetkisini almak için terminale komut gir[0m
 [93m
 sabri@sentinus-srv01:~$ [0mls
-[91m[-] Root yetkisi almak için 'sudo su' yazmalısın.[0m
+[91m[-] Bu komut seni root yapmaz.[0m
 [93m
 sabri@sentinus-srv01:~$ [0msudo -i
 [96m[*] Komut çalıştırılıyor...[0m
@@ -183,10 +198,9 @@ sabri@sentinus-srv01:~$ [0msudo -i
 [+++] ROOT YETKİSİ ELDE EDİLDİ (UID: 0) [+++][0m
 [0m
 Şimdi master veritabanı yedeğini kendi lokal diskine çekmen ve izleri silmen gerekiyor.[0m
-[96mİpucu: Dosyayı çekmek için 'get /root/sentinus_master_dump.sql' yazabilirsin.[0m
 [93m
 root@sentinus-srv01:~# [0mls
-[91m[-] Veriyi sızdırmak için 'get' komutunu kullanmalısın.[0m
+[91m[-] Dosya hâlâ sunucuda. Onu kendi diskine çekmelisin.[0m
 [93m
 root@sentinus-srv01:~# [0mscp /root/sentinus_master_dump.sql .
 [93mVeriler Sızdırılıyor (Exfiltration) [####################] TAMAMLANDI[0m
@@ -196,10 +210,9 @@ root@sentinus-srv01:~# [0mscp /root/sentinus_master_dump.sql .
 [92m
 [+] Tüm veriler başarıyla indirildi ve gazetecilere güvenli kanaldan iletildi.[0m
 [0mSon olarak güvenlik loglarını temizleyip iz bırakmadan ayrılmalısın.[0m
-[96mİpucu: Logları silmek için 'rm /var/log/auth.log' yazabilirsin.[0m
 [93m
 root@sentinus-srv01:~# [0mls
-[91m[-] Doğru temizlik komutunu girmelisin (Örn: rm /var/log/auth.log).[0m
+[91m[-] İzlerin hâlâ loglarda duruyor.[0m
 [93m
 root@sentinus-srv01:~# [0mhistory -c
 [96m[*] İzler temizleniyor...[0m
@@ -210,7 +223,18 @@ root@sentinus-srv01:~# [0mhistory -c
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 2.1)[0m
 [96m[✔] BÖLÜM 1 TAMAMLANDI. Operasyon: Kafe (Bölüm 2) için altyapı hazırlanıyor...[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 2.1: HAVAYI KOKLAMAK (PACKET SNIFFING) ---][0m
+[93m     ( (
+      ) )          KAFE_GUEST
+    ┌──────┐       ▁▃▅▇
+    │      ├─┐
+    │      ├─┘
+    └──────┘[0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 2.1 · KOKLAMA              HEDEF: Kafe_Guest ║
+║ ENVANTER: 3                   BAĞLANTI: kafe Wi-Fi ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mSentinus operasyonundan bir gün sonra. Yağmurlu bir öğleden sonra.[0m
 [0mKalabalık, loş bir üçüncü nesil kahve dükkanındasın. Arka planda caz çalıyor.[0m
 [0mHaberlerde Sentinus Teknoloji'nin veri sızıntısıyla çöküşünü okuyorsun.[0m
@@ -221,13 +245,9 @@ root@sentinus-srv01:~# [0mhistory -c
 <TEMIZLE>
 [0mYan masada genç bir kadın çalışıyor. Köşede ise kapüşonlu, şüpheli bir tip var.[0m
 [0mAğda neler döndüğünü görmek için Wi-Fi adaptörünü (wlan0) 'Monitor' (Dinleme) moduna almalısın.[0m
-
-İpucu: Airmon-ng aracını kullanarak wlan0 arayüzünü dinleme moduna al. (Örn: airmon-ng start wlan0)
 [93m
 root@vigilante:~# [0mx
-[91m[-] Komut hatalı. 'airmon-ng start wlan0' komutunu girmelisin.[0m
-
-İpucu: Airmon-ng aracını kullanarak wlan0 arayüzünü dinleme moduna al. (Örn: airmon-ng start wlan0)
+[91m[-] Komut hatalı. Adaptör hâlâ normal modda.[0m
 [93m
 root@vigilante:~# [0mairmon-ng start wlan0
 [92m
@@ -235,11 +255,9 @@ root@vigilante:~# [0mairmon-ng start wlan0
 [96m[+] Yeni arayüz adı: 'wlan0mon'[0m
 [0m
 Şimdi havadaki paketleri yakalamak için ağı dinlemelisin.[0m
-İpucu: Airodump-ng ile dinleme arayüzünü başlat. (Örn: airodump-ng wlan0mon)
 [93m
 root@vigilante:~# [0mx
 [91m[-] Komut hatalı. Monitör arayüzünü (wlan0mon) dinlemelisin.[0m
-İpucu: Airodump-ng ile dinleme arayüzünü başlat. (Örn: airodump-ng wlan0mon)
 [93m
 root@vigilante:~# [0mairodump-ng wlan0mon
 [93m802.11 Ağ Trafiği Yakalanıyor [####################] TAMAMLANDI[0m
@@ -266,7 +284,12 @@ root@vigilante:~# [0mairodump-ng wlan0mon
 [+] ENVANTERE VERİ EKLENDİ: Kurban MAC: 11:22:33:44:55:66[0m
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 2.2)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 2.2: AVCIYI AVLAMAK (HACK-BACK) ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 2.2 · AV            HEDEF: 00:11:22:33:44:55 ║
+║ ENVANTER: 5                     BAĞLANTI: wlan0mon ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mKadın durumun farkında değil. Onu uyarmak vakit kaybettirir.[0m
 [0mDoğrudan saldırgana saldırmalısın. Sahte ağın ve kurbanın MAC adresini tespit ettin.[0m
 [93mSaldırgana kendi ilacıyla, agresif bir Deauth (DOS) saldırısıyla karşılık vermelisin.[0m
@@ -275,17 +298,11 @@ root@vigilante:~# [0mairodump-ng wlan0mon
 <TEMIZLE>
 
 Saldırganı ağdan düşürmek için Aireplay-ng kullanmalısın.
- İpucu: aireplay-ng --deauth 0 -a [SAHTE_AĞ_MAC] -c [SALDIRGAN_MAC] wlan0mon
- Not: Hedef ağ (BSSID) '00:11:22:33:44:55', kurbanı hedef almak yerine doğrudan ağa broadcast (0) yapabilirsin veya saldırganın cihazını hedef alabilirsin.
- Beklenen Komut: aireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon
 [93m
 root@vigilante:~# [0mx
 [91m[-] Eksik veya hatalı komut. Deauth parametrelerini ve MAC adresini doğru girdiğinden emin ol.[0m
 
 Saldırganı ağdan düşürmek için Aireplay-ng kullanmalısın.
- İpucu: aireplay-ng --deauth 0 -a [SAHTE_AĞ_MAC] -c [SALDIRGAN_MAC] wlan0mon
- Not: Hedef ağ (BSSID) '00:11:22:33:44:55', kurbanı hedef almak yerine doğrudan ağa broadcast (0) yapabilirsin veya saldırganın cihazını hedef alabilirsin.
- Beklenen Komut: aireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon
 [93m
 root@vigilante:~# [0maireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon
 [96m
@@ -303,7 +320,12 @@ root@vigilante:~# [0maireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon
 <TEMIZLE>
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 2.3)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 2.3: HAYALET DOKUNUŞ VE YENİ BELALAR ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 2.3 · DOKUNUŞ            HEDEF: 192.168.1.45 ║
+║ ENVANTER: 5                   BAĞLANTI: kafe Wi-Fi ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mSaldırgan kaçtı. Kadının bilgisayarı tekrar kafenin güvenli orijinal ağına bağlandı.[0m
 [0mKadın derin bir nefes alıp çalışmasına devam ediyor.[0m
 [0mOna görünmeden, terminal üzerinden küçük bir not bırakıp çıkmak istiyorsun.[0m
@@ -311,21 +333,18 @@ root@vigilante:~# [0maireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon
 [Devam etmek için ENTER'a bas]...[0m
 <TEMIZLE>
 
-Önce notu oluştur, sonra kurbanın açık airdrop/paylaşım portuna gönder.
- İpucu: echo "Ağ trafiğin dinleniyordu. VPN kullan. -Vigilante" > uyari.txt
+Önce uyari.txt adında bir not oluştur, sonra kadının bilgisayarına (kurban@192.168.1.45) gönder.
 [93m
 root@vigilante:~# [0mECHO uyari.txt
-[91m[-] echo komutunu yanlış kullandın. Metni uyari.txt içine yönlendir.[0m
+[91m[-] Not henüz oluşmadı. Metni uyari.txt dosyasına yazmalısın.[0m
 
-Önce notu oluştur, sonra kurbanın açık airdrop/paylaşım portuna gönder.
- İpucu: echo "Ağ trafiğin dinleniyordu. VPN kullan. -Vigilante" > uyari.txt
+Önce uyari.txt adında bir not oluştur, sonra kadının bilgisayarına (kurban@192.168.1.45) gönder.
 [93m
 root@vigilante:~# [0mecho hi > uyari.txt
 [92m[+] Dosya 'uyari.txt' oluşturuldu.[0m
- İpucu: scp uyari.txt kurban@192.168.1.45:/Desktop/
 [93m
 root@vigilante:~# [0mSCP uyari.txt
-[91m[-] Transfer komutu hatalı. scp kullanarak dosyayı göndermelisin.[0m
+[91m[-] Transfer komutu hatalı. Dosya hâlâ sende.[0m
 [93m
 root@vigilante:~# [0mscp uyari.txt kurban@192.168.1.45:/Desktop/
 [93mDosya Transfer Ediliyor [####################] TAMAMLANDI[0m
@@ -341,13 +360,12 @@ root@vigilante:~# [0mscp uyari.txt kurban@192.168.1.45:/Desktop/
 [91m[1m[!] BİLİNMEYEN BİR AĞ BAĞLANTISI TESPİT EDİLDİ[0m
 [93m[*] Gelen paket: PGP_ENCRYPTED_MESSAGE[0m
 [93mŞifre Çözülüyor [####################] TAMAMLANDI[0m
-[95m
---- PGP DECRYPTED MESSAGE ---[0m
-[0m'Sıradan bir script-kiddie'yi oyuncak ettin Vigilante.'[0m
-[0m'Ama o adam bizim adımıza bir veri sızdırma operasyonu yapıyordu.'[0m
-[0m'Hedefimizi kurtardın, ama dikkatimizi de çektin.'[0m
-[91m[1m'Yakında görüşeceğiz.'[0m
-[95m-----------------------------[0m
+[95m┌─ PGP DECRYPTED MESSAGE ────────────────────────────────────────────┐
+│ 'Sıradan bir script-kiddie'yi oyuncak ettin Vigilante.'            │
+│ 'Ama o adam bizim adımıza bir veri sızdırma operasyonu yapıyordu.' │
+│ 'Hedefimizi kurtardın, ama dikkatimizi de çektin.'                 │
+│ 'Yakında görüşeceğiz.'                                             │
+└────────────────────────────────────────────────────────────────────┘[0m
 [93m
 Anlıyorsun ki o saldırgan yalnız değildi. Arkasında büyük bir yeraltı örgütü var.[0m
 [93mVe o kız, sıradan biri değildi...[0m
@@ -360,7 +378,17 @@ Anlıyorsun ki o saldırgan yalnız değildi. Arkasında büyük bir yeraltı ö
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 3.1)[0m
 [96m[✔] BÖLÜM 2 TAMAMLANDI. Operasyon: Yeraltı (Bölüm 3) kilitleri açılıyor...[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 3.1: TAVŞAN DELİĞİNE İNİŞ ---][0m
+[91m      .-~~~~~-.
+    /  .---.  \
+   |  ( (o) )  |     . o n i o n
+    \  '---'  /
+     '-.___.-'[0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 3.1 · İNİŞ                 HEDEF: bilinmiyor ║
+║ ENVANTER: 6                    BAĞLANTI: korumasız ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mOlaydan üç gün sonra. Şehrin dışındaki güvenli evindesin (Safehouse).[0m
 [0mPanjurlar kapalı. Sadece üç monitörünün yaydığı yeşil-siyah ışık yüzünü aydınlatıyor.[0m
 [0mKafedeyken terminaline düşen o gizemli PGP şifreli mesaj günlerdir seni bekliyor.[0m
@@ -370,13 +398,11 @@ Anlıyorsun ki o saldırgan yalnız değildi. Arkasında büyük bir yeraltı ö
 <TEMIZLE>
 
 Ağ trafiğini Proxychains ve Tor üzerinden yönlendirmelisin.
- İpucu: proxychains service tor start
 [93m
 root@vigilante:~# [0mx
 [91m[-] OPSEC hatası! Önce proxychains ile Tor servisini başlat.[0m
 
 Ağ trafiğini Proxychains ve Tor üzerinden yönlendirmelisin.
- İpucu: proxychains service tor start
 [93m
 root@vigilante:~# [0mproxychains service tor start
 [96m
@@ -385,35 +411,29 @@ root@vigilante:~# [0mproxychains service tor start
 [92m[+] İzolasyon sağlandı. IP adresiniz takip edilemez (Untraceable).[0m
 
 Şimdi envanterindeki şifreli mesajı (gizemli_mesaj.asc) çözme vakti.
- İpucu: gpg --decrypt gizemli_mesaj.asc
 [93m
 root@vigilante:~# [0mx
-[91m[-] Komut hatalı. gpg ile mesajı decrypt etmelisin.[0m
+[91m[-] Komut hatalı. Mesaj hâlâ şifreli.[0m
 
 Şimdi envanterindeki şifreli mesajı (gizemli_mesaj.asc) çözme vakti.
- İpucu: gpg --decrypt gizemli_mesaj.asc
 [93m
 root@vigilante:~# [0mgpg --decrypt gizemli_mesaj.asc
 [93mPGP Anahtarları Kırılıyor [####################] TAMAMLANDI[0m
 [92m
 [+] Mesaj Çözüldü:[0m
-[95m-----------------------------------------[0m
-[0mBratva C2 Sunucusu: bratva_c2_node_99.onion[0m
-[0mKimlik: anon[0m
-[0mEkte sana özel tek kullanımlık RSA anahtarı (rsa_key) bırakıldı.[0m
-[91mCesaretin varsa gel ve konuşalım.[0m
-[95m-----------------------------------------[0m
+[95m┌─ gizemli_mesaj.asc ──────────────────────────────────────────────┐
+│ Bratva C2 Sunucusu: bratva_c2_node_99.onion                      │
+│ Kimlik: anon                                                     │
+│ Ekte sana özel tek kullanımlık RSA anahtarı (rsa_key) bırakıldı. │
+│ Cesaretin varsa gel ve konuşalım.                                │
+└──────────────────────────────────────────────────────────────────┘[0m
 [96m
 [Devam etmek için ENTER'a bas]...[0m
 <TEMIZLE>
 [0mGizli Dark Web sunucusuna bağlanma vakti geldi.[0m
-
-İpucu: proxychains ssh -i rsa_key anon@bratva_c2_node_99.onion
 [93m
 root@vigilante:~# [0mx
 [91m[-] Bağlantı reddedildi. proxychains ve rsa_key kullanarak bağlanmayı dene.[0m
-
-İpucu: proxychains ssh -i rsa_key anon@bratva_c2_node_99.onion
 [93m
 root@vigilante:~# [0mproxychains ssh -i rsa_key anon@bratva_c2_node_99.onion
 [93mOnion Router Üzerinden Tünelleniyor [####################] TAMAMLANDI[0m
@@ -421,7 +441,12 @@ root@vigilante:~# [0mproxychains ssh -i rsa_key anon@bratva_c2_node_99.onion
 [+] BAĞLANTI KURULDU.[0m
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 3.2)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 3.2: ŞEYTANLA PAZARLIK ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 3.2 · PAZARLIK              HEDEF: bratva-c2 ║
+║ ENVANTER: 6                          BAĞLANTI: Tor ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [0mStandart bir terminal yerine, kan kırmızısı bir ASCII art ve sohbet arayüzü belirdi.[0m
 [91mKarşındaki operatörün kod adı: IVAN.[0m
 [96m
@@ -444,13 +469,11 @@ root@vigilante:~# [0mproxychains ssh -i rsa_key anon@bratva_c2_node_99.onion
 <TEMIZLE>
 
 Sessizce sunucudaki veritabanı dosyalarını ara.
- İpucu: find / -name "*.db"
 [93m
 anon@bratva-c2:~$ [0mx
-[91m[-] Yanlış komut! Ivan fark etmeden 'find' komutuyla .db dosyalarını aramaya çalış.[0m
+[91m[-] Yanlış komut! Ivan fark etmeden veritabanı dosyalarını bulmalısın.[0m
 
 Sessizce sunucudaki veritabanı dosyalarını ara.
- İpucu: find / -name "*.db"
 [93m
 anon@bratva-c2:~$ [0mfind / -name '*.db'
 [96m
@@ -466,7 +489,12 @@ anon@bratva-c2:~$ [0mfind / -name '*.db'
 [91mIVAN: Süren doluyor Vigilante. Parayı alıp bizimle mi çalışacaksın, yoksa ölecek misin?[0m
 [96m[✔] CHECKPOINT YEDEKLENDİ (Bölüm: 3.3)[0m
 <TEMIZLE>
-[94m[--- BÖLÜM 3.3: YOL AYRIMI ---][0m
+[96m╔════════════════════════════════════════════════════╗
+║ BÖLÜM 3.3 · YOL AYRIMI            HEDEF: bratva-c2 ║
+║ ENVANTER: 7                          BAĞLANTI: Tor ║
+╚════════════════════════════════════════════════════╝
+ Komutlar: ipucu · envanter · harita[0m
+
 [1mKarar anı geldi.[0m
 [0mBir yanda kızı hackleyip 500 BTC alarak zengin (ve bir suçlu) olmak var.[0m
 [0mDiğer yanda mafya sunucusundaki logları silip onları ifşa ederek Vigilante (Adalet Savaşçısı) olmak var.[0m
@@ -483,4 +511,4 @@ anon@bratva-c2:~$ [0m[91m
 [93m[!] Sistem bağlantısı zorla kesildi. Ana menüye dönülüyor...[0m
 
 --- kayit: {"bolum": 3, "alt_bolum": 3, "envanter": ["Payla\u015f\u0131m: 'Sabrinin_Sirlari' (SMB 445)", "Parola \u0130pucu: '123456'", "Root Flag & Sentinus Master Data Dump", "Sald\u0131rgan MAC: 00:11:22:33:44:55", "Kurban MAC: 11:22:33:44:55:66", "Gizemli PGP Mesaj\u0131", "Bratva Veritaban\u0131 Lokasyonu: /var/www/hidden_db/master_syndicate.db"]}
---- bekleme: 261.160
+--- bekleme: 228.620

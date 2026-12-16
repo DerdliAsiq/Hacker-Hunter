@@ -16,6 +16,34 @@ CYAN = '\033[96m'
 MAGENTA = '\033[95m'
 
 SAVE_FILE = 'save_data.json'
+AYAR_DOSYASI = 'ayarlar.json'  # kayıttan ayrı: yeni oyun ve oyun sonu kaydı siler
+
+# Yazı hızı: beklemelerin çarpanı
+HIZLAR = {'normal': 1.0, 'hizli': 0.25, 'aninda': 0.0}
+hiz = 'normal'
+
+def bekle(saniye):
+    time.sleep(saniye * HIZLAR[hiz])
+
+def hiz_yukle():
+    global hiz
+    try:
+        with open(AYAR_DOSYASI) as dosya:
+            secilen = json.load(dosya)['hiz']
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    if secilen in list(HIZLAR):
+        hiz = secilen
+
+def hiz_degistir():
+    global hiz
+    sira = list(HIZLAR)
+    hiz = sira[(sira.index(hiz) + 1) % len(sira)]
+    try:
+        with open(AYAR_DOSYASI, 'w') as dosya:
+            json.dump({'hiz': hiz}, dosya)
+    except OSError:
+        yavas_yaz(f"[!] HATA: {AYAR_DOSYASI} yazılamadı.", KIRMIZI)
 
 def terminali_hazirla():
     """Windows sistemlerde ANSI renk kodlarının çalışması için zorunlu hazırlık."""
@@ -32,7 +60,7 @@ def yavas_yaz(metin, renk=BEYAZ, gecikme=0.02, yeni_satir=True):
     for harf in metin:
         sys.stdout.write(harf)
         sys.stdout.flush()
-        time.sleep(gecikme)
+        bekle(gecikme)
     if yeni_satir:
         sys.stdout.write(BEYAZ + '\n')
     else:
@@ -52,7 +80,7 @@ def yukleme_cubugu(mesaj, saniye=2):
     for _ in range(20):
         sys.stdout.write("#")
         sys.stdout.flush()
-        time.sleep(adim)
+        bekle(adim)
     sys.stdout.write(f"] TAMAMLANDI{BEYAZ}\n")
     sys.stdout.flush()
 
@@ -115,18 +143,6 @@ def envantere_ekle(oge):
         veri['envanter'].append(oge)
         kaydet(veri['bolum'], veri['alt_bolum'], veri['envanter'])
         yavas_yaz(f"\n[+] ENVANTERE VERİ EKLENDİ: {oge}", MAGENTA)
-
-def envanteri_goster():
-    """Mevcut envanteri okunaklı bir şekilde listeler."""
-    veri = kayit_yukle()
-    envanter = veri.get('envanter', [])
-    if not envanter:
-        yavas_yaz("[-] Veritabanı boş. Henüz ipucu toplanmadı.", KIRMIZI)
-    else:
-        yavas_yaz("\n[*] --- KRİTİK VERİLER (ENVANTER) ---", CYAN)
-        for oge in envanter:
-            yavas_yaz(f"  -> {oge}", KALIN)
-        print("")
 
 # Modül yüklendiğinde Windows terminal ayarını otomatik yap
 terminali_hazirla()
