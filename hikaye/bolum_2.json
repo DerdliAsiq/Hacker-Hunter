@@ -1,0 +1,137 @@
+[
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 2.1: HAVAYI KOKLAMAK (PACKET SNIFFING) ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Sentinus operasyonundan bir gün sonra. Yağmurlu bir öğleden sonra."}},
+    {"yaz": {"tr": "Kalabalık, loş bir üçüncü nesil kahve dükkanındasın. Arka planda caz çalıyor."}},
+    {"yaz": {"tr": "Haberlerde Sentinus Teknoloji'nin veri sızıntısıyla çöküşünü okuyorsun."}},
+    {"yaz": {"tr": "Aniden dizüstü bilgisayarındaki müzik kesiliyor. Wi-Fi bağlantın 1-2 saniyeliğine koptu."}, "renk": "SARI"},
+    {"yaz": {"tr": "Bunun basit bir dalgalanma olmadığını, bir 'Deauth' (Bağlantı Koparma) sinyali olduğunu biliyorsun."}, "renk": "SARI"},
+    {"enter": true},
+    {"yaz": {"tr": "Yan masada genç bir kadın çalışıyor. Köşede ise kapüşonlu, şüpheli bir tip var."}},
+    {"yaz": {"tr": "Ağda neler döndüğünü görmek için Wi-Fi adaptörünü (wlan0) 'Monitor' (Dinleme) moduna almalısın."}},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "\nİpucu: Airmon-ng aracını kullanarak wlan0 arayüzünü dinleme moduna al. (Örn: airmon-ng start wlan0)"}}
+      ],
+      "secenekler": [{"kosul": "airmon-ng start wlan0"}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Komut hatalı. 'airmon-ng start wlan0' komutunu girmelisin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[+] Fiziksel arayüz 'wlan0' Monitor moda geçirildi."}, "renk": "YESIL"},
+    {"yaz": {"tr": "[+] Yeni arayüz adı: 'wlan0mon'"}, "renk": "CYAN"},
+    {"yaz": {"tr": "\nŞimdi havadaki paketleri yakalamak için ağı dinlemelisin."}},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "İpucu: Airodump-ng ile dinleme arayüzünü başlat. (Örn: airodump-ng wlan0mon)"}}
+      ],
+      "secenekler": [{"kosul": "airodump-ng wlan0mon"}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Komut hatalı. Monitör arayüzünü (wlan0mon) dinlemelisin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "802.11 Ağ Trafiği Yakalanıyor"}, "sn": 2.0},
+    {"temizle": true},
+    {"yaz": "BSSID              PWR  Beacons    #Data, #/s  CH   MB   ENC CIPHER  AUTH ESSID", "renk": "KALIN"},
+    {"yaz": "AA:BB:CC:DD:EE:FF  -45      124        0    0   6   54e  WPA2 CCMP   PSK  Kafe_Guest"},
+    {"yaz": "00:11:22:33:44:55  -30      542     2104  142   6   54e  OPN              Kafe_Guest (EVIL TWIN!)", "renk": "KIRMIZI+KALIN"},
+    {"bas": ""},
+    {"yaz": "BSSID              STATION            PWR   Rate    Lost    Frames  Notes", "renk": "KALIN"},
+    {"yaz": "00:11:22:33:44:55  11:22:33:44:55:66  -35    0 - 24      0     5241", "renk": "SARI"},
+    {"yaz": {"tr": "\n[!] KRİTİK TEHDİT TESPİT EDİLDİ!"}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "Köşedeki saldırgan '00:11:22:33:44:55' MAC adresiyle şifresiz sahte bir ağ (Evil Twin) kurmuş."}},
+    {"yaz": {"tr": "Yan masadaki kadının cihazını (11:22:33:44:55:66) Deauth ile ana ağdan koparıp kendi ağına bağlamış."}},
+    {"yaz": {"tr": "Tüm şifresiz verilerini (MITM) okuyor!"}, "renk": "KIRMIZI"},
+    {"enter": true},
+    {"envanter": {"tr": "Saldırgan MAC: 00:11:22:33:44:55"}},
+    {"envanter": {"tr": "Kurban MAC: 11:22:33:44:55:66"}},
+    {"kaydet": [2, 2]}
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 2.2: AVCIYI AVLAMAK (HACK-BACK) ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Kadın durumun farkında değil. Onu uyarmak vakit kaybettirir."}},
+    {"yaz": {"tr": "Doğrudan saldırgana saldırmalısın. Sahte ağın ve kurbanın MAC adresini tespit ettin."}},
+    {"yaz": {"tr": "Saldırgana kendi ilacıyla, agresif bir Deauth (DOS) saldırısıyla karşılık vermelisin."}, "renk": "SARI"},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "\nSaldırganı ağdan düşürmek için Aireplay-ng kullanmalısın."}},
+        {"bas": {"tr": " İpucu: aireplay-ng --deauth 0 -a [SAHTE_AĞ_MAC] -c [SALDIRGAN_MAC] wlan0mon"}},
+        {"bas": {"tr": " Not: Hedef ağ (BSSID) '00:11:22:33:44:55', kurbanı hedef almak yerine doğrudan ağa broadcast (0) yapabilirsin veya saldırganın cihazını hedef alabilirsin."}},
+        {"bas": {"tr": " Beklenen Komut: aireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon"}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["aireplay-ng", "--deauth", "00:11:22:33:44:55", "wlan0mon"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Eksik veya hatalı komut. Deauth parametrelerini ve MAC adresini doğru girdiğinden emin ol."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[*] Deauth paketleri enjekte ediliyor..."}, "renk": "CYAN"},
+    {"cubuk": {"tr": "Agresif Deauth Saldırısı Başlatıldı"}, "sn": 2.5},
+    {"yaz": "Sending 64 directed DeAuth. STMAC: [FF:FF:FF:FF:FF:FF] [ 64|64 ACKs]", "renk": "YESIL"},
+    {"yaz": "Sending 64 directed DeAuth. STMAC: [FF:FF:FF:FF:FF:FF] [128|128 ACKs]", "renk": "YESIL"},
+    {"yaz": {"tr": "\n[+] VURUŞ BAŞARILI!"}, "renk": "MAGENTA+KALIN"},
+    {"yaz": {"tr": "Köşedeki kapüşonlu adamın ekranı donuyor. Ağ adaptörü aşırı yüklenmeden çöktü."}},
+    {"yaz": {"tr": "Adam sinirle masaya vuruyor, bilgisayarını sertçe kapatıp kafeyi hızla terk ediyor."}},
+    {"yaz": {"tr": "Avcı, av oldu."}, "renk": "CYAN"},
+    {"enter": true},
+    {"kaydet": [2, 3]}
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 2.3: HAYALET DOKUNUŞ VE YENİ BELALAR ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Saldırgan kaçtı. Kadının bilgisayarı tekrar kafenin güvenli orijinal ağına bağlandı."}},
+    {"yaz": {"tr": "Kadın derin bir nefes alıp çalışmasına devam ediyor."}},
+    {"yaz": {"tr": "Ona görünmeden, terminal üzerinden küçük bir not bırakıp çıkmak istiyorsun."}},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~#",
+      "buyuk_kucuk": true,
+      "once": [
+        {"bas": {"tr": "\nÖnce notu oluştur, sonra kurbanın açık airdrop/paylaşım portuna gönder."}},
+        {"bas": {"tr": " İpucu: echo \"Ağ trafiğin dinleniyordu. VPN kullan. -Vigilante\" > uyari.txt"}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["echo", "uyari.txt"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] echo komutunu yanlış kullandın. Metni uyari.txt içine yönlendir."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "[+] Dosya 'uyari.txt' oluşturuldu."}, "renk": "YESIL"},
+    {"bas": {"tr": " İpucu: scp uyari.txt kurban@192.168.1.45:/Desktop/"}},
+    {
+      "sor": "root@vigilante:~#",
+      "buyuk_kucuk": true,
+      "secenekler": [{"kosul": {"hepsi": ["scp", "uyari.txt"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Transfer komutu hatalı. scp kullanarak dosyayı göndermelisin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "Dosya Transfer Ediliyor"}, "sn": 1.5},
+    {"yaz": {"tr": "\n[+] Dosya başarıyla iletildi."}, "renk": "YESIL"},
+    {"yaz": {"tr": "Yan masadan ufak bir bildirim sesi geliyor. Kadın ekrandaki notu okuyor,"}},
+    {"yaz": {"tr": "gözleri büyüyor ve etrafına bakınıyor. Sen çoktan bilgisayarını kapatıp"}},
+    {"yaz": {"tr": "kafeden çıkmaya hazırlanıyorsun."}},
+    {"enter": true},
+    {"temizle": true},
+    {"yaz": {"tr": "[!] BİLİNMEYEN BİR AĞ BAĞLANTISI TESPİT EDİLDİ"}, "renk": "KIRMIZI+KALIN"},
+    {"yaz": {"tr": "[*] Gelen paket: PGP_ENCRYPTED_MESSAGE"}, "renk": "SARI"},
+    {"cubuk": {"tr": "Şifre Çözülüyor"}, "sn": 3.0},
+    {"yaz": "\n--- PGP DECRYPTED MESSAGE ---", "renk": "MAGENTA"},
+    {"yaz": {"tr": "'Sıradan bir script-kiddie'yi oyuncak ettin Vigilante.'"}},
+    {"yaz": {"tr": "'Ama o adam bizim adımıza bir veri sızdırma operasyonu yapıyordu.'"}},
+    {"yaz": {"tr": "'Hedefimizi kurtardın, ama dikkatimizi de çektin.'"}},
+    {"yaz": {"tr": "'Yakında görüşeceğiz.'"}, "renk": "KIRMIZI+KALIN"},
+    {"yaz": "-----------------------------", "renk": "MAGENTA"},
+    {"yaz": {"tr": "\nAnlıyorsun ki o saldırgan yalnız değildi. Arkasında büyük bir yeraltı örgütü var."}, "renk": "SARI"},
+    {"yaz": {"tr": "Ve o kız, sıradan biri değildi..."}, "renk": "SARI"},
+    {"envanter": {"tr": "Gizemli PGP Mesajı"}},
+    {"enter": true},
+    {"kaydet": [3, 1]},
+    {"yaz": {"tr": "[✔] BÖLÜM 2 TAMAMLANDI. Operasyon: Yeraltı (Bölüm 3) kilitleri açılıyor..."}, "renk": "CYAN"},
+    {"bekle": 2}
+  ]
+]

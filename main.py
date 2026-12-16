@@ -1,8 +1,9 @@
 # Dosya Yolu: main.py
 
 from motor import ekran_temizle, yavas_yaz, kayit_yukle, yeni_oyun_baslat, enter_bekle, yukleme_cubugu
+from motor import kaydet, envantere_ekle
 from motor import YESIL, KIRMIZI, SARI, MAVI, BEYAZ, CYAN, MAGENTA, KALIN
-from assets import bolum_1, bolum_2, bolum_3
+import senaryo
 
 import time
 import sys
@@ -32,44 +33,36 @@ def bios_ekranini_goster():
     time.sleep(0.8)
     ekran_temizle()
 
-def oyun_dongusu(baslangic_bolumu, baslangic_alt_bolumu):
-    """
-    Oyunun State Machine (Durum Makinesi) yönlendiricisi.
-    Bellek taşmasını (Recursion) önlemek için iteratif olarak çalışır.
-    İki boyutlu eksen kullanır: [Bölüm, Alt_Bölüm]
-    """
-    durum_bolum = baslangic_bolumu
-    durum_alt_bolum = baslangic_alt_bolumu
-    
+def sur(oyun):
+    """Motorun ürettiği işleri terminalde yapar; motorun dönüş değerini verir."""
+    isler = {
+        "yaz": yavas_yaz, "bas": print, "girdi": input, "enter": enter_bekle,
+        "temizle": ekran_temizle, "cubuk": yukleme_cubugu, "bekle": time.sleep,
+        "kaydet": kaydet, "envanter": envantere_ekle,
+    }
+    yanit = None
     while True:
         try:
-            if durum_bolum == 1:
-                durum_bolum, durum_alt_bolum = bolum_1.baslat(durum_alt_bolum)
-            
-            elif durum_bolum == 2:
-                durum_bolum, durum_alt_bolum = bolum_2.baslat(durum_alt_bolum)
-                
-            elif durum_bolum == 3:
-                durum_bolum, durum_alt_bolum = bolum_3.baslat(durum_alt_bolum)
-                
-            elif durum_bolum == 99: # 99 kodu oyunun tamamen bittiği senaryo için ayrılmıştır
-                yeni_oyun_baslat() # Kayıt silinir; yoksa "Devam Et" son seçimi yeniden oynatır
-                ekran_temizle()
-                yavas_yaz("\n=============================================", MAGENTA, 0.01)
-                yavas_yaz(" VIGILANTE PROTOKOLÜ BAŞARIYLA TAMAMLANDI", MAGENTA, 0.01)
-                yavas_yaz("=============================================", MAGENTA, 0.01)
-                yavas_yaz("Ana menüye dönülüyor...", BEYAZ)
-                time.sleep(3)
-                break
-            else:
-                yavas_yaz(f"[!] HATA: Kritik State Machine çökmesi. Geçersiz bölüm kodu: {durum_bolum}", KIRMIZI)
-                break
-                
-        except Exception as e:
-            yavas_yaz(f"\n[!] KRİTİK ÇÖKME: {e}", KIRMIZI)
-            yavas_yaz("[!] Sistem bağlantısı zorla kesildi. Ana menüye dönülüyor...", SARI)
+            ad, *degerler = oyun.send(yanit)
+        except StopIteration as bitis:
+            return bitis.value
+        yanit = isler[ad](*degerler)
+
+def oyun_dongusu(baslangic_bolumu, baslangic_alt_bolumu):
+    """Verilen [Bölüm, Alt_Bölüm] noktasından oyunu oynatır."""
+    try:
+        if sur(senaryo.oyna(baslangic_bolumu, baslangic_alt_bolumu)):
+            yeni_oyun_baslat() # Kayıt silinir; yoksa "Devam Et" son seçimi yeniden oynatır
+            ekran_temizle()
+            yavas_yaz("\n=============================================", MAGENTA, 0.01)
+            yavas_yaz(" VIGILANTE PROTOKOLÜ BAŞARIYLA TAMAMLANDI", MAGENTA, 0.01)
+            yavas_yaz("=============================================", MAGENTA, 0.01)
+            yavas_yaz("Ana menüye dönülüyor...", BEYAZ)
             time.sleep(3)
-            break
+    except Exception as e:
+        yavas_yaz(f"\n[!] KRİTİK ÇÖKME: {e}", KIRMIZI)
+        yavas_yaz("[!] Sistem bağlantısı zorla kesildi. Ana menüye dönülüyor...", SARI)
+        time.sleep(3)
 
 def ana_menu():
     """Kullanıcı arayüzü ve giriş noktası."""

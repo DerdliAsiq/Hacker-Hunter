@@ -1,0 +1,213 @@
+[
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 1.1: KEŞİF VE OSINT ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Saat gece 02:00. Monitörün yaydığı mavi ışık odanı aydınlatıyor."}},
+    {"yaz": {"tr": "Hedef: 'Sentinus Teknoloji'. Milyonlarca insanın mahrem verilerini yasadışı yollarla"}},
+    {"yaz": {"tr": "karanlık ağdaki tüccarlara satan bu veri şirketini ifşa etmek üzeresin."}},
+    {"yaz": {"tr": "Şirketin ana ağ IP bloğu tespit edildi: 192.168.45.10"}, "renk": "SARI"},
+    {"yaz": {"tr": "Sistem yöneticisi 'Admin Sabri'nin tembel ve güvensiz yapılandırmaları biliniyor."}, "renk": "SARI"},
+    {"enter": true},
+    {"yaz": {"tr": "[*] Proxychains aktif edildi. IP yönlendirmesi gizli."}, "renk": "CYAN"},
+    {"yaz": {"tr": "[*] Sentinus Teknoloji ağ geçidi taranmayı bekliyor..."}, "renk": "CYAN"},
+    {
+      "sor": "root@vigilante:~/sentinus#",
+      "once": [
+        {"bas": {"tr": "\nGerçek bir terminal komutu girerek hedefi taramalısın:"}},
+        {"bas": {"tr": " İpucu: Nmap parametreleri kullanabilirsin (Örn: nmap -sS -f 192.168.45.10 veya nmap -A -T4 192.168.45.10)"}}
+      ],
+      "secenekler": [
+        {
+          "kosul": {"hepsi": ["nmap", "192.168.45.10", {"biri": ["-a", "-t4"]}]},
+          "adimlar": [
+            {"yaz": {"tr": "\n[!] DIKKAT! Agresif tarama güvenlik duvarına takıldı!"}, "renk": "KIRMIZI"},
+            {"yaz": {"tr": "[!] Kurumsal SOC ekibi IP adresini karalisteye (blacklist) aldı. Bağlantı koptu."}, "renk": "KIRMIZI"},
+            {"yaz": {"tr": "[!] VPN tüneli değiştiriliyor, tekrar denemelisin...\n"}, "renk": "SARI"},
+            {"bekle": 2},
+            {"tekrar": true}
+          ]
+        },
+        {
+          "kosul": {"hepsi": ["nmap", "192.168.45.10", {"biri": ["-ss", "-f", {"kelime": 2}]}]},
+          "adimlar": [
+            {"yaz": {"tr": "\n[+] Komut işleniyor..."}, "renk": "CYAN"},
+            {"cubuk": {"tr": "Sessiz SYN Taraması Gerçekleştiriliyor"}, "sn": 2.0},
+            {"yaz": {"tr": "[+] Sessiz tarama başarıyla tamamlandı. Güvenlik duvarı baypas edildi."}, "renk": "YESIL"},
+            {"yaz": {"tr": "[+] İki kritik port açık tespit edildi:"}, "renk": "CYAN"},
+            {"yaz": {"tr": "    -> Port 22 (SSH - Uzaktan Yönetim)"}},
+            {"yaz": {"tr": "    -> Port 445 (SMB - Paylaşım Dosya Servisi)"}},
+            {"enter": true},
+            {"kaydet": [1, 2]}
+          ]
+        },
+        {
+          "kosul": {"hepsi": ["nmap", "192.168.45.10"]},
+          "adimlar": [
+            {"yaz": {"tr": "\n[!] Eksik veya yanlış tarama parametresi! Doğru bayrakları kullandığından emin ol."}, "renk": "KIRMIZI"},
+            {"tekrar": true}
+          ]
+        }
+      ],
+      "yanlis": [
+        {"yaz": {"tr": "\n[-] Geçersiz komut veya hedef IP uyuşmuyor. 'nmap -sS -f 192.168.45.10' deneyebilirsin."}, "renk": "KIRMIZI"}
+      ]
+    }
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 1.2: İÇERİ SIZMA (EXPLOITATION) ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Portlar açık ancak SSH kapısı şifre istiyor. Doğrudan kaba kuvvet (brute-force)"}},
+    {"yaz": {"tr": "denemek gürültülü olur. Sabri'nin tembelliklerinden birini yakalamalısın."}},
+    {"enter": true},
+    {"yaz": {"tr": "[*] 445 portundaki SMB servisine Anonim (Null Session) bağlantı deneniyor..."}, "renk": "CYAN"},
+    {"cubuk": {"tr": "SMB Protokolü Yoklanıyor"}, "sn": 1.5},
+    {"yaz": {"tr": "[+] BİNGO! Sabri, tüm şirket ağının görebileceği şekilde 'Sabrinin_Sirlari'"}, "renk": "YESIL"},
+    {"yaz": {"tr": "    adında şifresiz ortak bir paylaşım klasörü açık bırakmış!"}, "renk": "YESIL"},
+    {"envanter": {"tr": "Paylaşım: 'Sabrinin_Sirlari' (SMB 445)"}},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~/sentinus/smb#",
+      "once": [
+        {"bas": {"tr": "\nPaylaşımın içindesin. Dosyaları listelemek için komut gir:"}},
+        {"bas": {"tr": " İpucu: smbclient komutları veya doğrudan dosya okuma komutları kullanabilirsin (Örn: ls veya cat sabri_notlar.txt)"}}
+      ],
+      "secenekler": [
+        {
+          "kosul": {"biri": ["ls", "dir"]},
+          "adimlar": [
+            {"bas": {"tr": "\nPaylaşımdaki dosyalar:"}},
+            {"bas": " - sirket_duguncun_fotolari.zip"},
+            {"bas": " - sabri_notlar.txt"},
+            {"tekrar": true}
+          ]
+        },
+        {
+          "kosul": "sabri_notlar.txt",
+          "adimlar": [
+            {"yaz": {"tr": "\n[+] 'sabri_notlar.txt' dosyası okunuyor..."}, "renk": "CYAN"},
+            {"yaz": {"tr": "Not içeriği: 'Unutma Sabri! SSH şifren her zamanki gibi zayıf olmasın dediler ama"}, "renk": "SARI"},
+            {"yaz": {"tr": "kuruluş yılımız olan 2024 ve adımın baş harfi... Kafam karışmasın diye 123456 yaptım.'"}, "renk": "SARI"},
+            {"yaz": {"tr": "[+] İpucu yakalandı: Parola '123456'"}, "renk": "YESIL"},
+            {"envanter": {"tr": "Parola İpucu: '123456'"}},
+            {"enter": true},
+            {"yaz": {"tr": "Şimdi elde ettiğin kimlik bilgileriyle SSH üzerinden sunucuya bağlanmalısın."}},
+            {"yaz": {"tr": "İpucu: ssh sabri@192.168.45.10 komutunu kullan."}, "renk": "CYAN"}
+          ]
+        }
+      ],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Geçersiz komut. 'ls' ile dosyaları listeleyebilirsin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {
+      "sor": "root@vigilante:~/sentinus#",
+      "secenekler": [
+        {
+          "kosul": {"hepsi": ["ssh", "sabri"]},
+          "adimlar": [
+            {"yaz": {"tr": "[*] SSH tüneli kuruluyor..."}, "renk": "CYAN"},
+            {
+              "sor": {"tr": "Parola: "},
+              "duz": true,
+              "ham": true,
+              "tek_sefer": true,
+              "secenekler": [{"kosul": {"tam": "123456"}}],
+              "yanlis": [
+                {"yaz": {"tr": "[-] Hatalı parola! Notlardaki ipucunu hatırla."}, "renk": "KIRMIZI"}
+              ]
+            },
+            {"cubuk": {"tr": "Oturum Açılıyor"}, "sn": 1.5},
+            {"yaz": {"tr": "\n[+] GİRİŞ BAŞARILI! Sentinus sunucusundasın."}, "renk": "YESIL"},
+            {"yaz": {"tr": "[+] Yetki Seviyesi: Düşük Kullanıcı (UID: 1001 - sabri)"}},
+            {"enter": true},
+            {"kaydet": [1, 3]}
+          ]
+        }
+      ],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Geçersiz komut. Doğru SSH komutunu gir."}, "renk": "KIRMIZI"}
+      ]
+    }
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 1.3: YETKİ YÜKSELTME VE İFŞA ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Sisteme 'sabri' kullanıcısı olarak sızdın ancak asıl veritabanı yedeği"}},
+    {"yaz": {"tr": "('/root/sentinus_master_dump.sql') yalnızca Root yetkisi olanlarca okunabilir."}},
+    {"yaz": {"tr": "İçeride doğru terminal komutlarıyla keşif yapman ve yetki yükseltmen gerekiyor."}},
+    {"enter": true},
+    {
+      "sor": "sabri@sentinus-srv01:~$",
+      "once": [
+        {"bas": {"tr": "\nSistemdesin. Yetki yükseltmek veya keşif yapmak için komut gir:"}},
+        {"bas": {"tr": " İpucu: sudo yapılandırmalarını kontrol etmek için 'sudo -l' yazabilirsin."}}
+      ],
+      "secenekler": [
+        {
+          "kosul": "sudo -l",
+          "adimlar": [
+            {"yaz": {"tr": "\n[+] 'sudo -l' komutu çalıştırılıyor..."}, "renk": "CYAN"},
+            {"bekle": 1},
+            {"yaz": {"tr": "Ekranda beliren yapılandırma:"}},
+            {"yaz": "Matching Defaults entries for sabri on sentinus-srv01:", "renk": "CYAN"},
+            {"yaz": "    env_reset, mail_badpass, secure_path=/usr/local/sbin:/usr/local/bin", "renk": "CYAN"},
+            {"yaz": "User sabri may run the following commands on sentinus-srv01:", "renk": "CYAN"},
+            {"yaz": "    (ALL : ALL) NOPASSWD: ALL", "renk": "YESIL+KALIN"},
+            {"yaz": {"tr": "\n[+] İnanılmaz! Sabri kendi hesabına şifresiz root yetkisi vermiş!"}, "renk": "YESIL"},
+            {"yaz": {"tr": "Şimdi root yetkisini almak için terminale komut gir (İpucu: sudo su)"}, "renk": "CYAN"}
+          ]
+        },
+        {
+          "kosul": {"biri": ["gcc", "exploit"]},
+          "adimlar": [
+            {"yaz": {"tr": "\n[!] Derleme sırasında GCC hata verdi ve sistem çekirdeği panikledi (Kernel Panic)."}, "renk": "KIRMIZI"},
+            {"yaz": {"tr": "[!] SOC alarmları patladı. Güvenlik ekibi oturumunu sonlandırdı. Başa dönüyorsun."}, "renk": "KIRMIZI"},
+            {"bekle": 2},
+            {"basarisiz": true}
+          ]
+        }
+      ],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Bilinmeyen komut. 'sudo -l' ile yetkilerini kontrol etmeyi dene."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {
+      "sor": "sabri@sentinus-srv01:~$",
+      "secenekler": [{"kosul": {"biri": ["sudo su", "sudo -i"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Root yetkisi almak için 'sudo su' yazmalısın."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "[*] Komut çalıştırılıyor..."}, "renk": "CYAN"},
+    {"cubuk": {"tr": "Root Bağlamı Yükleniyor"}, "sn": 1.5},
+    {"yaz": {"tr": "\n[+++] ROOT YETKİSİ ELDE EDİLDİ (UID: 0) [+++]"}, "renk": "MAGENTA+KALIN"},
+    {"yaz": {"tr": "\nŞimdi master veritabanı yedeğini kendi lokal diskine çekmen ve izleri silmen gerekiyor."}},
+    {"yaz": {"tr": "İpucu: Dosyayı çekmek için 'get /root/sentinus_master_dump.sql' yazabilirsin."}, "renk": "CYAN"},
+    {
+      "sor": "root@sentinus-srv01:~#",
+      "secenekler": [{"kosul": {"biri": ["get", "scp", "cp"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Veriyi sızdırmak için 'get' komutunu kullanmalısın."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "Veriler Sızdırılıyor (Exfiltration)"}, "sn": 2.5},
+    {"envanter": {"tr": "Root Flag & Sentinus Master Data Dump"}},
+    {"yaz": {"tr": "\n[+] Tüm veriler başarıyla indirildi ve gazetecilere güvenli kanaldan iletildi."}, "renk": "YESIL"},
+    {"yaz": {"tr": "Son olarak güvenlik loglarını temizleyip iz bırakmadan ayrılmalısın."}},
+    {"yaz": {"tr": "İpucu: Logları silmek için 'rm /var/log/auth.log' yazabilirsin."}, "renk": "CYAN"},
+    {
+      "sor": "root@sentinus-srv01:~#",
+      "secenekler": [{"kosul": {"biri": ["rm", "history", "truncate"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Doğru temizlik komutunu girmelisin (Örn: rm /var/log/auth.log)."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "[*] İzler temizleniyor..."}, "renk": "CYAN"},
+    {"bekle": 1},
+    {"yaz": {"tr": "[+] İzler (/var/log/auth.log) başarıyla silindi. Sentinus Teknoloji çökmek üzere."}, "renk": "YESIL"},
+    {"enter": true},
+    {"kaydet": [2, 1]},
+    {"yaz": {"tr": "[✔] BÖLÜM 1 TAMAMLANDI. Operasyon: Kafe (Bölüm 2) için altyapı hazırlanıyor..."}, "renk": "CYAN"},
+    {"bekle": 2}
+  ]
+]

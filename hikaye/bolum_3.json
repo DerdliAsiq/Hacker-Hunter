@@ -1,0 +1,151 @@
+[
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 3.1: TAVŞAN DELİĞİNE İNİŞ ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Olaydan üç gün sonra. Şehrin dışındaki güvenli evindesin (Safehouse)."}},
+    {"yaz": {"tr": "Panjurlar kapalı. Sadece üç monitörünün yaydığı yeşil-siyah ışık yüzünü aydınlatıyor."}},
+    {"yaz": {"tr": "Kafedeyken terminaline düşen o gizemli PGP şifreli mesaj günlerdir seni bekliyor."}},
+    {"yaz": {"tr": "Önce kimliğini gizlemeli, sonra mesajı çözmelisin."}, "renk": "SARI"},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "\nAğ trafiğini Proxychains ve Tor üzerinden yönlendirmelisin."}},
+        {"bas": {"tr": " İpucu: proxychains service tor start"}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["proxychains", "tor"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] OPSEC hatası! Önce proxychains ile Tor servisini başlat."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[+] Tor servisi başlatılıyor..."}, "renk": "CYAN"},
+    {"cubuk": {"tr": "Düğümler (Nodes) Kuruluyor [İsviçre -> İzlanda -> Panama]"}, "sn": 2.0},
+    {"yaz": {"tr": "[+] İzolasyon sağlandı. IP adresiniz takip edilemez (Untraceable)."}, "renk": "YESIL"},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "\nŞimdi envanterindeki şifreli mesajı (gizemli_mesaj.asc) çözme vakti."}},
+        {"bas": {"tr": " İpucu: gpg --decrypt gizemli_mesaj.asc"}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["gpg", "decrypt", "gizemli_mesaj.asc"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Komut hatalı. gpg ile mesajı decrypt etmelisin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "PGP Anahtarları Kırılıyor"}, "sn": 2.0},
+    {"yaz": {"tr": "\n[+] Mesaj Çözüldü:"}, "renk": "YESIL"},
+    {"yaz": "-----------------------------------------", "renk": "MAGENTA"},
+    {"yaz": {"tr": "Bratva C2 Sunucusu: bratva_c2_node_99.onion"}},
+    {"yaz": {"tr": "Kimlik: anon"}},
+    {"yaz": {"tr": "Ekte sana özel tek kullanımlık RSA anahtarı (rsa_key) bırakıldı."}},
+    {"yaz": {"tr": "Cesaretin varsa gel ve konuşalım."}, "renk": "KIRMIZI"},
+    {"yaz": "-----------------------------------------", "renk": "MAGENTA"},
+    {"enter": true},
+    {"yaz": {"tr": "Gizli Dark Web sunucusuna bağlanma vakti geldi."}},
+    {
+      "sor": "root@vigilante:~#",
+      "once": [
+        {"bas": {"tr": "\nİpucu: proxychains ssh -i rsa_key anon@bratva_c2_node_99.onion"}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["proxychains", "ssh", "rsa_key", "anon@"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Bağlantı reddedildi. proxychains ve rsa_key kullanarak bağlanmayı dene."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "Onion Router Üzerinden Tünelleniyor"}, "sn": 2.5},
+    {"yaz": {"tr": "\n[+] BAĞLANTI KURULDU."}, "renk": "YESIL"},
+    {"kaydet": [3, 2]}
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 3.2: ŞEYTANLA PAZARLIK ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Standart bir terminal yerine, kan kırmızısı bir ASCII art ve sohbet arayüzü belirdi."}},
+    {"yaz": {"tr": "Karşındaki operatörün kod adı: IVAN."}, "renk": "KIRMIZI"},
+    {"enter": true},
+    {"yaz": {"tr": "IVAN: Sentinus'u çökerttiğinde yetenekli bir idealist olduğunu düşündük."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "IVAN: Ama kafedeki operasyonumuzu baltaladığında işin rengi değişti."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "IVAN: O kurtardığın kadın, Avrupa Merkez Bankası'nın Sıfırıncı Gün (Zero-Day) zafiyetini taşıyordu."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "IVAN: Biz o kodla milyarlarca dolar transfer edecektik. İşimi bozdun Vigilante."}, "renk": "KIRMIZI"},
+    {"bekle": 1},
+    {"yaz": {"tr": "\n[SİSTEM]: Ivan mesaj yazıyor..."}, "renk": "CYAN"},
+    {"bekle": 2},
+    {"yaz": {"tr": "IVAN: Sana bir şans vereceğiz. Kadının bilgisayarına bıraktığın dosyayla bir backdoor açtığını biliyoruz."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "IVAN: Zero-Day dosyasını oradan çekip bu sunucuya yükle."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "IVAN: Karşılığında cüzdanına takip edilemez 500 BTC aktaralım. Kendi hayatını da kurtarırsın."}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "\n[!] Düşünmek için vaktin var. Ivan'ın kibri, senin yetkilerini tam kısıtlamamasını sağladı."}, "renk": "SARI"},
+    {"yaz": {"tr": "[!] O sana yazarken, terminali arka plana alıp sunucuda sessizce keşif yapabilirsin."}, "renk": "SARI"},
+    {"enter": true},
+    {
+      "sor": "anon@bratva-c2:~$",
+      "once": [
+        {"bas": {"tr": "\nSessizce sunucudaki veritabanı dosyalarını ara."}},
+        {"bas": {"tr": " İpucu: find / -name \"*.db\""}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["find", ".db"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Yanlış komut! Ivan fark etmeden 'find' komutuyla .db dosyalarını aramaya çalış."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[*] Sessiz tarama yapılıyor..."}, "renk": "CYAN"},
+    {"bekle": 1.5},
+    {"yaz": {"tr": "[+] Kritik Dosya Bulundu: /var/www/hidden_db/master_syndicate.db"}, "renk": "YESIL+KALIN"},
+    {"yaz": {"tr": "    (Açıklama: Rus Mafyasının tüm kiralık katil ve kara para aklama ağlarının IP logları)"}},
+    {"envanter": {"tr": "Bratva Veritabanı Lokasyonu: /var/www/hidden_db/master_syndicate.db"}},
+    {"enter": true},
+    {"yaz": {"tr": "IVAN: Süren doluyor Vigilante. Parayı alıp bizimle mi çalışacaksın, yoksa ölecek misin?"}, "renk": "KIRMIZI"},
+    {"kaydet": [3, 3]}
+  ],
+  [
+    {"temizle": true},
+    {"yaz": {"tr": "[--- BÖLÜM 3.3: YOL AYRIMI ---]"}, "renk": "MAVI"},
+    {"yaz": {"tr": "Karar anı geldi."}, "renk": "KALIN"},
+    {"yaz": {"tr": "Bir yanda kızı hackleyip 500 BTC alarak zengin (ve bir suçlu) olmak var."}},
+    {"yaz": {"tr": "Diğer yanda mafya sunucusundaki logları silip onları ifşa ederek Vigilante (Adalet Savaşçısı) olmak var."}},
+    {"enter": true},
+    {
+      "sor": "anon@bratva-c2:~$",
+      "once": [
+        {"bas": {"tr": "\nSEÇİMİNİ YAP (Geri dönüşü yoktur):"}},
+        {"bas": {"tr": " {KIRMIZI}[YOL A - KARANLIK TARAF]{BEYAZ} Kıza saldır, veriyi çal. Komut: ./extract_zeroday.sh"}},
+        {"bas": {"tr": " {CYAN}[YOL B - VİGİLANTE YOLU]{BEYAZ} Mafya verisini parçala ve sunucuyu çökert. Komut: shred -uz /var/www/hidden_db/* && rm -rf / --no-preserve-root"}}
+      ],
+      "secenekler": [
+        {
+          "kosul": "./extract_zeroday.sh",
+          "adimlar": [
+            {"temizle": true},
+            {"yaz": {"tr": "[*] Zero-Day exploit script'i çalıştırılıyor..."}, "renk": "KIRMIZI"},
+            {"cubuk": {"tr": "Kurbanın Bilgisayarına Sızılıyor (Backdoor)"}, "sn": 2.0},
+            {"cubuk": {"tr": "Veriler Bratva Sunucusuna Aktarılıyor"}, "sn": 2.0},
+            {"yaz": {"tr": "\n[+] 500 BTC TRANSFER ONAYLANDI. CÜZDAN BİLGİLERİ GÜNCELLENDİ."}, "renk": "YESIL"},
+            {"yaz": {"tr": "IVAN: Aramıza hoş geldin Vigilante."}, "renk": "KIRMIZI+KALIN"},
+            {"yaz": {"tr": "[!] Artık Interpol'ün en çok arananlar listesindesin. Sen artık bir Black Hat'sin."}, "renk": "KIRMIZI"},
+            {"enter": true}
+          ]
+        },
+        {
+          "kosul": {"hepsi": ["shred", "rm -rf /"]},
+          "adimlar": [
+            {"temizle": true},
+            {"yaz": {"tr": "[*] Bratva veritabanı parçalanıyor (Geri getirilemez şekilde siliniyor)..."}, "renk": "CYAN"},
+            {"cubuk": "Shredding /var/www/hidden_db/*", "sn": 2.0},
+            {"yaz": {"tr": "\n[+] Veritabanı başarıyla silindi ve Interpol'e log kopyaları sızdırıldı."}, "renk": "YESIL"},
+            {"yaz": {"tr": "\n[*] C2 Sunucusu intihara sürükleniyor (rm -rf /)..."}, "renk": "CYAN"},
+            {"bekle": 1},
+            {"yaz": {"tr": "IVAN: Ne yapıyorsun?! Bağlantıyı kesin! HEMEN!"}, "renk": "KIRMIZI+KALIN"},
+            {"yaz": "rm: cannot remove '/sys': Device or resource busy"},
+            {"yaz": "rm: cannot remove '/proc': Device or resource busy"},
+            {"yaz": "Connection Reset by Peer.", "renk": "KIRMIZI"},
+            {"yaz": {"tr": "\n[+] SUNUCU ÇÖKTÜ. RUS MAFYASI İFŞA OLDU."}, "renk": "CYAN+KALIN"},
+            {"yaz": {"tr": "Kızı kurtardın. Örgütü çökerttin. Artık hem yeraltının hem devletlerin peşinde olduğu bir efsanesin."}, "renk": "CYAN"},
+            {"yaz": {"tr": "Gerçek bir Vigilante."}, "renk": "CYAN"},
+            {"enter": true}
+          ]
+        }
+      ],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Kararını netleştir. Tarafını seç ve tam komutu gir."}, "renk": "KIRMIZI"}
+      ]
+    }
+  ]
+]

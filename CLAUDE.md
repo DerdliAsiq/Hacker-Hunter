@@ -6,40 +6,41 @@ Hacker-Hunter is a Turkish-language, terminal-based hacking adventure game ("Vig
 
 ## Commands
 
-Plain Python 3.8+, standard library only. There is no build step, linter or test suite.
+Plain Python 3.8+, standard library only. There is no build step or linter.
 
 ```bash
 python3 main.py
 ```
 
-Syntax check:
-
 ```bash
-python3 -m py_compile main.py motor.py assets/*.py
+python3 -m unittest discover -s tests
 ```
 
-Run from the repo root: the save file `save_data.json` is resolved against the current directory.
+Run the game from the repo root: the save file `save_data.json` is resolved against the current directory. Story files are resolved next to `senaryo.py`, so they work from anywhere.
 
-The game blocks on `input()` and sleeps on every printed character. To exercise one chapter headlessly, patch `time.sleep`, pipe the commands in, and run from a temp directory so the real save is not overwritten. This plays all of chapter 2:
+**Golden tests.** `tests/test_oyun.py` plays scripted games and compares the whole screen output, final save and total sleep time with `tests/altin/*.txt`. Any change to text, color or timing fails them. When the change is intended, regenerate and review the diff:
 
 ```bash
-repo=$PWD; (cd "$(mktemp -d)" && printf '%s\n' '' 'airmon-ng start wlan0' 'airodump-ng wlan0mon' '' '' 'aireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon' '' '' 'echo x > uyari.txt' 'scp uyari.txt' '' '' | PYTHONPATH="$repo" python3 -c 'import time; time.sleep=lambda s:None; from assets import bolum_2; print(bolum_2.baslat(1))')
+ALTIN_YAZ=1 python3 -m unittest discover -s tests
 ```
 
-It should end by printing `(3, 1)`. "TERM environment variable not set" lines are harmless noise from `clear`.
+A new branch or prompt in the story needs its inputs added to `TAM_OYUN` (or a new entry in `SENARYOLAR`); otherwise the tests never reach it.
 
 ## Architecture
 
-- `main.py`: boot animation, main menu and `oyun_dongusu`, an iterative state machine over a `(bolum, alt_bolum)` pair.
-- `motor.py`: engine shared by all chapters (colors, typewriter output, progress bar, JSON save, inventory). Importing it calls `terminali_hazirla()` (Windows ANSI setup).
-- `assets/bolum_N.py`: one chapter each.
+- `senaryo.py`: the story engine. It never prints, reads input or sleeps. `oyna(bolum, alt_bolum)` is a generator that yields actions as `(name, *args)`; the answer to a `girdi` action is passed back with `send()`. It returns `True` when the end of the game is reached. This is what lets a browser front end drive the same engine later.
+- `main.py`: the terminal front end. `sur()` maps each action name to a function; a new action type needs an entry there. Also holds the boot screen, main menu and ending banner.
+- `motor.py`: terminal output (colors, typewriter, progress bar), JSON save and inventory. Importing it calls `terminali_hazirla()` (Windows ANSI setup).
+- `hikaye/bolum_N.json`: one chapter each, as a list of sub-chapters, each a list of steps.
 
-**Chapter contract.** `baslat(alt_bolum)` starts at the given sub-chapter, falls through the following ones on success, and returns the next `(bolum, alt_bolum)`. A sub-chapter function returning `False` makes `baslat` return the same pair, so the loop replays it. `(99, 1)` means the game is finished; `oyun_dongusu` then deletes the save. Adding a chapter takes a new module, a new branch in `oyun_dongusu`, and changing the previous chapter's return value; nothing is auto-discovered.
+**Story format.** Each step has one verb key: `yaz` (typewriter, optional `renk` such as `"YESIL+KALIN"`), `bas` (plain print, supports `{KIRMIZI}` placeholders), `sor` (command prompt), `enter`, `temizle`, `cubuk` (+`sn`), `bekle`, `envanter`, `kaydet`, `tekrar`, `basarisiz`. Text is `{"tr": ...}`; language-neutral text is a bare string.
 
-**Checkpoints** are written by the sub-chapter itself: `kaydet(next_bolum, next_alt)` just before `return True`. `baslat` and the main loop never save. `envantere_ekle` also rewrites the save (at the current checkpoint).
+**Prompts (`sor`).** The first matching entry of `secenekler` runs its `adimlar`, then the story continues with the step after the prompt. `tekrar` inside those steps asks again; `basarisiz` replays the sub-chapter. No match runs `yanlis` and asks again, unless `tek_sefer` is set, which returns to the enclosing prompt (used for the SSH password). Input is stripped and lowercased unless `buyuk_kucuk` (keep case) or `ham` (keep as typed) is set. Conditions are substrings, combined with `hepsi`, `biri`, `tam` (exact) and `kelime` (minimum word count). Matching is loose, so option order matters (1.1 checks `-a`/`-t4` first).
+
+**Progression.** Sub-chapters and chapters follow file order: a new `bolum_4.json` is picked up with no code change. `(99, 1)` means the game is finished; `oyun_dongusu` then deletes the save.
+
+**Checkpoints** are explicit `kaydet: [next_bolum, next_alt]` steps at the end of a sub-chapter. `envanter` also rewrites the save.
 
 **Save schema** is `{bolum, alt_bolum, envanter}`. `kayit_yukle` resets to a new game if a key is missing or the JSON is corrupt, so changing the schema discards existing saves.
-
-**Puzzles** are `while True` loops that accept commands by loose substring matching, not parsing. Because matching is loose, branch order matters (e.g. 1.1 rejects `-a`/`-t4` before accepting anything else).
 
 **Errors.** `oyun_dongusu` catches `Exception` and returns to the menu. `KeyboardInterrupt` is only handled at the menu prompt; Ctrl+C inside a chapter exits with a traceback.
