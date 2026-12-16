@@ -37,7 +37,7 @@ A new branch or prompt in the story needs its inputs added to `TAM_OYUN` (or a n
 
 **Prompts (`sor`).** The first matching entry of `secenekler` runs its `adimlar`, then the story continues with the step after the prompt. `tekrar` inside those steps asks again; `basarisiz` replays the sub-chapter. No match runs `yanlis` and asks again, unless `tek_sefer` is set, which returns to the enclosing prompt (used for the SSH password). Input is stripped and lowercased unless `buyuk_kucuk` (keep case) or `ham` (keep as typed) is set. Conditions are substrings, combined with `hepsi`, `biri`, `tam` (exact) and `kelime` (minimum word count). Matching is loose, so option order matters (1.1 checks `-a`/`-t4` first).
 
-**Progression.** Sub-chapters and chapters follow file order: a new `bolum_4.json` is picked up with no code change. `(99, 1)` means the game is finished; `oyun_dongusu` then deletes the save.
+**Progression.** Sub-chapters and chapters follow file order: a new `bolum_4.json` is picked up with no code change. After the last chapter file `oyna` returns `True`, and `oyun_dongusu` then deletes the save.
 
 **Checkpoints** are explicit `kaydet: [next_bolum, next_alt]` steps at the end of a sub-chapter. `envanter` also rewrites the save.
 
