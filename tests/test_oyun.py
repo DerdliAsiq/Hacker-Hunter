@@ -7,6 +7,7 @@ import contextlib
 import io
 import os
 import pathlib
+import re
 import sys
 import tempfile
 import time
@@ -91,6 +92,13 @@ def oynat(bolum, alt_bolum, girdiler):
     return metin + ozet, girdiler
 
 
+def iz(cikti):
+    """Oyunun yolu: kaydedilen noktalar, toplanan ipuçları, son kayıt. Görünümden bağımsız."""
+    duz = re.sub("\x1b\\[[0-9;]*m", "", cikti)
+    olaylar = re.findall(r"CHECKPOINT YEDEKLENDİ \(Bölüm: [^)]*\)|ENVANTERE VERİ EKLENDİ: .*|^--- kayit: .*", duz, re.M)
+    return "\n".join(olaylar) + "\n"
+
+
 class AltinTesti(unittest.TestCase):
     maxDiff = 4000
 
@@ -103,6 +111,11 @@ class AltinTesti(unittest.TestCase):
                 if os.environ.get("ALTIN_YAZ"):
                     ALTIN.mkdir(exist_ok=True)
                     dosya.write_text(cikti, encoding="utf-8")
+                # .iz dosyası yalnız oyun mantığı bilerek değişince yenilenir.
+                yol = ALTIN / f"{ad}.iz"
+                if os.environ.get("IZ_YAZ"):
+                    yol.write_text(iz(cikti), encoding="utf-8")
+                self.assertEqual(iz(cikti), yol.read_text(encoding="utf-8"))
                 self.assertEqual(cikti, dosya.read_text(encoding="utf-8"))
 
 
