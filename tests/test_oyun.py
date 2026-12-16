@@ -19,6 +19,7 @@ sys.path.insert(0, str(KOK))
 
 import main
 import motor
+import oturum
 
 ALTIN = pathlib.Path(__file__).parent / "altin"
 
@@ -97,6 +98,44 @@ def iz(cikti):
     duz = re.sub("\x1b\\[[0-9;]*m", "", cikti)
     olaylar = re.findall(r"CHECKPOINT YEDEKLENDİ \(Bölüm: [^)]*\)|ENVANTERE VERİ EKLENDİ: .*|^--- kayit: .*", duz, re.M)
     return "\n".join(olaylar) + "\n"
+
+
+def surucu(bolum, alt_bolum, girdiler):
+    """Oyunu ekran olmadan oynatır; yalnız kayıt tarafının yazdıklarını toplar."""
+    girdiler = list(girdiler)
+    cikti = io.StringIO()
+    with tempfile.TemporaryDirectory() as klasor:
+        kayit = pathlib.Path(klasor, "save_data.json")
+        with mock.patch.object(motor, "SAVE_FILE", str(kayit)), \
+                mock.patch.object(time, "sleep", lambda saniye: None), \
+                contextlib.redirect_stdout(cikti):
+            oyun = oturum.oyna(bolum, alt_bolum)
+            yanit = None
+            while True:
+                try:
+                    ad, *_ = oyun.send(yanit)
+                except StopIteration:
+                    break
+                yanit = None
+                if ad in ("girdi", "enter"):
+                    if not girdiler:
+                        break
+                    girdi = girdiler.pop(0)
+                    if ad == "girdi":
+                        yanit = girdi
+        son_kayit = kayit.read_text() if kayit.exists() else "yok"
+    return cikti.getvalue() + f"\n--- kayit: {son_kayit}\n", girdiler
+
+
+class IzTesti(unittest.TestCase):
+    maxDiff = 4000
+
+    def test_oyun_yolu_ekrandan_bagimsiz(self):
+        for ad, senaryo in SENARYOLAR.items():
+            with self.subTest(ad):
+                cikti, kalan = surucu(*senaryo)
+                self.assertEqual(kalan, [], "senaryo tüm girdileri tüketmedi")
+                self.assertEqual(iz(cikti), (ALTIN / f"{ad}.iz").read_text(encoding="utf-8"))
 
 
 class AltinTesti(unittest.TestCase):

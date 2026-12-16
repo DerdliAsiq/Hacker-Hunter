@@ -1,10 +1,10 @@
 # Dosya Yolu: main.py
 
 from motor import ekran_temizle, yavas_yaz, kayit_yukle, yeni_oyun_baslat, enter_bekle, yukleme_cubugu
-from motor import kaydet, envantere_ekle, bekle, hiz_yukle, hiz_degistir
+from motor import bekle, hiz_yukle, hiz_degistir
 import motor
 from motor import YESIL, KIRMIZI, SARI, MAVI, BEYAZ, CYAN, MAGENTA, KALIN
-import senaryo
+import oturum
 
 import sys
 
@@ -36,8 +36,6 @@ def sur(oyun):
     isler = {
         "yaz": yavas_yaz, "bas": print, "girdi": input, "enter": enter_bekle,
         "temizle": ekran_temizle, "cubuk": yukleme_cubugu, "bekle": bekle,
-        "kaydet": kaydet, "envanter": envantere_ekle,
-        "envanter_listesi": lambda: kayit_yukle()["envanter"],
     }
     yanit = None
     while True:
@@ -50,8 +48,7 @@ def sur(oyun):
 def oyun_dongusu(baslangic_bolumu, baslangic_alt_bolumu):
     """Verilen [Bölüm, Alt_Bölüm] noktasından oyunu oynatır."""
     try:
-        if sur(senaryo.oyna(baslangic_bolumu, baslangic_alt_bolumu)):
-            yeni_oyun_baslat() # Kayıt silinir; yoksa "Devam Et" son seçimi yeniden oynatır
+        if sur(oturum.oyna(baslangic_bolumu, baslangic_alt_bolumu)):
             ekran_temizle()
             yavas_yaz("\n=============================================", MAGENTA, 0.01)
             yavas_yaz(" VIGILANTE PROTOKOLÜ BAŞARIYLA TAMAMLANDI", MAGENTA, 0.01)
