@@ -1,13 +1,11 @@
 """Sahne motoru: hikaye/*.json dosyalarını yorumlar.
 
-Motor ekrana yazmaz, girdi okumaz, beklemez. oyna() yapılacak işleri
-(ad, *değerler) olarak üretir; 'girdi' işine cevap send() ile geri verilir.
+Motor ekrana yazmaz, girdi okumaz, beklemez, çizim yapmaz. oyna() yapılacak işleri
+(ad, *değerler) olarak üretir; 'girdi' ve 'envanter_listesi' cevabı send() ile geri verilir.
 Böylece aynı motor hem terminalden hem tarayıcıdan sürülebilir.
 """
 import json
 import os
-
-import gorsel
 
 from motor import YESIL, KIRMIZI, SARI, MAVI, BEYAZ, CYAN, MAGENTA, KALIN
 
@@ -60,11 +58,11 @@ def uyuyor(kosul, komut):
 def envanter_goster():
     ogeler = yield ("envanter_listesi",)
     satirlar = [f"• {oge}" for oge in ogeler] or ["Henüz ipucu toplanmadı."]
-    yield "bas", f"{CYAN}{gorsel.kart('ENVANTER', satirlar)}{BEYAZ}"
+    yield "kart", "ENVANTER", satirlar, CYAN
 
 
 def harita_goster(durum):
-    yield "bas", f"{CYAN}{gorsel.kart('AĞ HARİTASI', durum.get('harita', ['Henüz harita yok.']))}{BEYAZ}"
+    yield "kart", "AĞ HARİTASI", durum.get("harita", ["Henüz harita yok."]), CYAN
 
 
 def komut_istemi(adim, durum):
@@ -72,9 +70,14 @@ def komut_istemi(adim, durum):
     ipucu_sayisi = 0
     while True:
         yield from calistir(adim.get("once", []), durum)
-        komut = yield "girdi", istem
-        if not adim.get("ham"):
+        ham = bool(adim.get("ham"))
+        komut = ""
+        while not komut:  # boş Enter yok sayılır; parolada boş giriş de bir denemedir
+            komut = yield "girdi", istem, adim.get("parcalar", []), ham
+            if ham:
+                break
             komut = komut.strip()
+        if not ham:
             ortak = komut.replace("İ", "i").lower()
             if ortak in ORTAK_KOMUTLAR:
                 if ortak == "envanter":
@@ -111,15 +114,13 @@ def calistir(adimlar, durum):
             if sonuc:
                 return sonuc
         elif "kart" in adim:
-            kutu = gorsel.kart(metin(adim["kart"]), [metin(s) for s in adim["satirlar"]])
-            yield "bas", f"{renkli(adim.get('renk', 'BEYAZ'))}{kutu}{BEYAZ}"
+            satirlar = [metin(s) for s in adim["satirlar"]]
+            yield "kart", metin(adim["kart"]), satirlar, renkli(adim.get("renk", "BEYAZ"))
         elif "panel" in adim:
-            ogeler = yield ("envanter_listesi",)
-            p = adim["panel"]
-            kutu = gorsel.panel(metin(p["baslik"]), metin(p["hedef"]), metin(p["baglanti"]), len(ogeler))
-            yield "bas", f"{CYAN}{kutu}\n Komutlar: {' · '.join(ORTAK_KOMUTLAR)}{BEYAZ}\n"
+            yield "panel", {ad: metin(deger) for ad, deger in adim["panel"].items()}
         elif "harita" in adim:
             durum["harita"] = metin(adim["harita"]).split("\n")
+            yield "harita", durum["harita"]
         elif "enter" in adim:
             yield ("enter",)
         elif "temizle" in adim:

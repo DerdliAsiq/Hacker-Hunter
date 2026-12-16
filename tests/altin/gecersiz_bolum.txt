@@ -1,4 +1,0 @@
-[91m[!] HATA: Kritik State Machine çökmesi. Geçersiz bölüm kodu: 7[0m
-
---- kayit: yok
---- bekleme: 1.240

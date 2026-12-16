@@ -1,23 +1,18 @@
-"""Oyunun ekran çıktısını, son kaydını ve bekleme süresini 'altın' dosyalarla karşılaştırır.
+"""Oyunun yolunu (checkpoint, envanter, son kayıt) ekran olmadan oynatıp 'altın' dosyalarla karşılaştırır.
 
-Metni bilerek değiştirdiysen: ALTIN_YAZ=1 python3 -m unittest discover -s tests, sonra diff'i incele.
+Oyun mantığını bilerek değiştirdiysen: IZ_YAZ=1 python3 -m unittest discover -s tests, sonra diff'i incele.
 """
-import builtins
-import contextlib
-import io
 import os
 import pathlib
 import re
 import sys
 import tempfile
-import time
 import unittest
 from unittest import mock
 
 KOK = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KOK))
 
-import main
 import motor
 import oturum
 
@@ -64,33 +59,47 @@ SENARYOLAR = {
 }
 
 
+def yazi(is_):
+    """Bir ekran işinin oyuncuya gösterdiği metin."""
+    ad, *degerler = is_
+    if ad in ("yaz", "bas", "cubuk", "girdi"):
+        return degerler[0]
+    if ad == "kart":
+        return f"─ {degerler[0]}\n" + "\n".join(degerler[1])
+    if ad == "harita":
+        return "<harita>\n" + "\n".join(degerler[0])
+    if ad == "panel":
+        p = degerler[0]
+        return f"{p['baslik']}\nHEDEF: {p['hedef']}\nBAĞLANTI: {p['baglanti']}"
+    return ""
+
+
 def oynat(bolum, alt_bolum, girdiler):
+    """Oyunu oynatır. (metin + son kayıt, işler, tüketilmeyen girdiler) döndürür."""
     girdiler = list(girdiler)
-    cikti = io.StringIO()
-    beklemeler = []
-
-    def sahte_input(istem=""):
-        print(istem, end="")
-        if not girdiler:
-            raise EOFError("girdi bitti")
-        girdi = girdiler.pop(0)
-        print(girdi)
-        return girdi
-
+    isler = []
     with tempfile.TemporaryDirectory() as klasor:
         kayit = pathlib.Path(klasor, "save_data.json")
         with mock.patch.object(motor, "SAVE_FILE", str(kayit)), \
-                mock.patch.object(builtins, "input", sahte_input), \
-                mock.patch.object(time, "sleep", beklemeler.append), \
-                mock.patch.object(os, "system", lambda komut: print("<TEMIZLE>")), \
-                contextlib.redirect_stdout(cikti):
-            main.oyun_dongusu(bolum, alt_bolum)
+                mock.patch.object(motor, "bildirimler", []):
+            oyun = oturum.oyna(bolum, alt_bolum)
+            yanit = None
+            while True:
+                try:
+                    is_ = oyun.send(yanit)
+                except StopIteration:
+                    break
+                isler.append(is_)
+                yanit = None
+                if is_[0] in ("girdi", "enter"):
+                    if not girdiler:
+                        break
+                    girdi = girdiler.pop(0)
+                    if is_[0] == "girdi":
+                        yanit = girdi
         son_kayit = kayit.read_text() if kayit.exists() else "yok"
-
-    # Geçici klasörün yolu her çalıştırmada değişir.
-    metin = cikti.getvalue().replace(str(kayit), "<KAYIT>")
-    ozet = f"\n--- kayit: {son_kayit}\n--- bekleme: {sum(beklemeler):.3f}\n"
-    return metin + ozet, girdiler
+    metin = "\n".join(yazi(i) for i in isler)
+    return f"{metin}\n--- kayit: {son_kayit}\n", isler, girdiler
 
 
 def iz(cikti):
@@ -100,62 +109,18 @@ def iz(cikti):
     return "\n".join(olaylar) + "\n"
 
 
-def surucu(bolum, alt_bolum, girdiler):
-    """Oyunu ekran olmadan oynatır; yalnız kayıt tarafının yazdıklarını toplar."""
-    girdiler = list(girdiler)
-    cikti = io.StringIO()
-    with tempfile.TemporaryDirectory() as klasor:
-        kayit = pathlib.Path(klasor, "save_data.json")
-        with mock.patch.object(motor, "SAVE_FILE", str(kayit)), \
-                mock.patch.object(time, "sleep", lambda saniye: None), \
-                contextlib.redirect_stdout(cikti):
-            oyun = oturum.oyna(bolum, alt_bolum)
-            yanit = None
-            while True:
-                try:
-                    ad, *_ = oyun.send(yanit)
-                except StopIteration:
-                    break
-                yanit = None
-                if ad in ("girdi", "enter"):
-                    if not girdiler:
-                        break
-                    girdi = girdiler.pop(0)
-                    if ad == "girdi":
-                        yanit = girdi
-        son_kayit = kayit.read_text() if kayit.exists() else "yok"
-    return cikti.getvalue() + f"\n--- kayit: {son_kayit}\n", girdiler
-
-
 class IzTesti(unittest.TestCase):
-    maxDiff = 4000
-
-    def test_oyun_yolu_ekrandan_bagimsiz(self):
-        for ad, senaryo in SENARYOLAR.items():
-            with self.subTest(ad):
-                cikti, kalan = surucu(*senaryo)
-                self.assertEqual(kalan, [], "senaryo tüm girdileri tüketmedi")
-                self.assertEqual(iz(cikti), (ALTIN / f"{ad}.iz").read_text(encoding="utf-8"))
-
-
-class AltinTesti(unittest.TestCase):
     maxDiff = 4000
 
     def test_senaryolar(self):
         for ad, senaryo in SENARYOLAR.items():
             with self.subTest(ad):
-                cikti, kalan = oynat(*senaryo)
+                cikti, _, kalan = oynat(*senaryo)
                 self.assertEqual(kalan, [], "senaryo tüm girdileri tüketmedi")
-                dosya = ALTIN / f"{ad}.txt"
-                if os.environ.get("ALTIN_YAZ"):
-                    ALTIN.mkdir(exist_ok=True)
-                    dosya.write_text(cikti, encoding="utf-8")
-                # .iz dosyası yalnız oyun mantığı bilerek değişince yenilenir.
                 yol = ALTIN / f"{ad}.iz"
                 if os.environ.get("IZ_YAZ"):
                     yol.write_text(iz(cikti), encoding="utf-8")
                 self.assertEqual(iz(cikti), yol.read_text(encoding="utf-8"))
-                self.assertEqual(cikti, dosya.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

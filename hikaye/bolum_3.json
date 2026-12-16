@@ -3,7 +3,7 @@
     {"temizle": true},
     {"bas": "{KIRMIZI}      .-~~~~~-.\n    /  .---.  \\\n   |  ( (o) )  |     . o n i o n\n    \\  '---'  /\n     '-.___.-'{BEYAZ}"},
     {"panel": {"baslik": {"tr": "BÖLÜM 3.1 · İNİŞ"}, "hedef": {"tr": "bilinmiyor"}, "baglanti": {"tr": "korumasız"}}},
-    {"harita": {"tr": "[sen] ── (Tor kapalı) ── ?"}},
+    {"harita": {"tr": "[sen]\n  │ (Tor kapalı)\n  ?"}},
     {"yaz": {"tr": "Olaydan üç gün sonra. Şehrin dışındaki güvenli evindesin (Safehouse)."}},
     {"yaz": {"tr": "Panjurlar kapalı. Sadece üç monitörünün yaydığı yeşil-siyah ışık yüzünü aydınlatıyor."}},
     {"yaz": {"tr": "Kafedeyken terminaline düşen o gizemli PGP şifreli mesaj günlerdir seni bekliyor."}},
@@ -12,6 +12,7 @@
     {
       "sor": "root@vigilante:~#",
       "ipucu": [{"tr": "Tor servisini proxychains üzerinden başlat."}, "proxychains service tor start"],
+      "parcalar": ["tor", "service", "stop", "proxychains", "start", "vpn"],
       "once": [
         {"bas": {"tr": "\nAğ trafiğini Proxychains ve Tor üzerinden yönlendirmelisin."}}
       ],
@@ -26,6 +27,7 @@
     {
       "sor": "root@vigilante:~#",
       "ipucu": [{"tr": "PGP mesajlarını gpg aracı çözer."}, "gpg --decrypt gizemli_mesaj.asc"],
+      "parcalar": ["--encrypt", "gpg", "gizemli_mesaj.asc", "rsa_key", "--decrypt", "cat"],
       "once": [
         {"bas": {"tr": "\nŞimdi envanterindeki şifreli mesajı (gizemli_mesaj.asc) çözme vakti."}}
       ],
@@ -38,11 +40,12 @@
     {"yaz": {"tr": "\n[+] Mesaj Çözüldü:"}, "renk": "YESIL"},
     {"kart": "gizemli_mesaj.asc", "satirlar": [{"tr": "Bratva C2 Sunucusu: bratva_c2_node_99.onion"}, {"tr": "Kimlik: anon"}, {"tr": "Ekte sana özel tek kullanımlık RSA anahtarı (rsa_key) bırakıldı."}, {"tr": "Cesaretin varsa gel ve konuşalım."}], "renk": "MAGENTA"},
     {"enter": true},
-    {"harita": {"tr": "[sen] ── Tor ── [bratva_c2_node_99.onion]"}},
+    {"harita": {"tr": "[sen]\n  │ Tor\n[bratva_c2_node_99.onion]"}},
     {"yaz": {"tr": "Gizli Dark Web sunucusuna bağlanma vakti geldi."}},
     {
       "sor": "root@vigilante:~#",
       "ipucu": [{"tr": "Tor üzerinden (proxychains) SSH bağlantısı kur. Anahtar rsa_key, kullanıcı anon."}, "proxychains ssh -i rsa_key anon@bratva_c2_node_99.onion"],
+      "parcalar": ["-i", "anon@bratva_c2_node_99.onion", "ssh", "root@bratva_c2_node_99.onion", "rsa_key", "proxychains", "ftp"],
       "secenekler": [{"kosul": {"hepsi": ["proxychains", "ssh", "rsa_key", "anon@"]}}],
       "yanlis": [
         {"yaz": {"tr": "[-] Bağlantı reddedildi. proxychains ve rsa_key kullanarak bağlanmayı dene."}, "renk": "KIRMIZI"}
@@ -55,7 +58,7 @@
   [
     {"temizle": true},
     {"panel": {"baslik": {"tr": "BÖLÜM 3.2 · PAZARLIK"}, "hedef": "bratva-c2", "baglanti": "Tor"}},
-    {"harita": {"tr": "[sen] ── Tor ── [bratva-c2]"}},
+    {"harita": {"tr": "[sen]\n  │ Tor\n[bratva-c2]"}},
     {"yaz": {"tr": "Standart bir terminal yerine, kan kırmızısı bir ASCII art ve sohbet arayüzü belirdi."}},
     {"yaz": {"tr": "Karşındaki operatörün kod adı: IVAN."}, "renk": "KIRMIZI"},
     {"enter": true},
@@ -75,6 +78,7 @@
     {
       "sor": "anon@bratva-c2:~$",
       "ipucu": [{"tr": "Dosya aramak için find kullan; veritabanlarının uzantısı genelde .db olur."}, "find / -name \"*.db\""],
+      "parcalar": ["-name", "\"*.txt\"", "find", "grep", "\"*.db\"", "/", "ls"],
       "once": [
         {"bas": {"tr": "\nSessizce sunucudaki veritabanı dosyalarını ara."}}
       ],
@@ -85,7 +89,7 @@
     },
     {"yaz": {"tr": "\n[*] Sessiz tarama yapılıyor..."}, "renk": "CYAN"},
     {"bekle": 1.5},
-    {"harita": {"tr": "[sen] ── Tor ── [bratva-c2]\n                  └─ /var/www/hidden_db/master_syndicate.db"}},
+    {"harita": {"tr": "[sen]\n  │ Tor\n[bratva-c2]\n └─ /var/www/hidden_db/\n    master_syndicate.db"}},
     {"yaz": {"tr": "[+] Kritik Dosya Bulundu: /var/www/hidden_db/master_syndicate.db"}, "renk": "YESIL+KALIN"},
     {"yaz": {"tr": "    (Açıklama: Rus Mafyasının tüm kiralık katil ve kara para aklama ağlarının IP logları)"}},
     {"envanter": {"tr": "Bratva Veritabanı Lokasyonu: /var/www/hidden_db/master_syndicate.db"}},
@@ -96,7 +100,7 @@
   [
     {"temizle": true},
     {"panel": {"baslik": {"tr": "BÖLÜM 3.3 · YOL AYRIMI"}, "hedef": "bratva-c2", "baglanti": "Tor"}},
-    {"harita": {"tr": "[sen] ── Tor ── [bratva-c2]\n                  └─ /var/www/hidden_db/master_syndicate.db"}},
+    {"harita": {"tr": "[sen]\n  │ Tor\n[bratva-c2]\n └─ /var/www/hidden_db/\n    master_syndicate.db"}},
     {"yaz": {"tr": "Karar anı geldi."}, "renk": "KALIN"},
     {"yaz": {"tr": "Bir yanda kızı hackleyip 500 BTC alarak zengin (ve bir suçlu) olmak var."}},
     {"yaz": {"tr": "Diğer yanda mafya sunucusundaki logları silip onları ifşa ederek Vigilante (Adalet Savaşçısı) olmak var."}},
@@ -104,6 +108,7 @@
     {
       "sor": "anon@bratva-c2:~$",
       "ipucu": [{"tr": "Bu bir bulmaca değil, senin kararın. İki yolun komutu yukarıda yazıyor."}, {"tr": "Karanlık taraf: ./extract_zeroday.sh  ·  Vigilante: shred -uz /var/www/hidden_db/* && rm -rf / --no-preserve-root"}],
+      "parcalar": ["rm", "-uz", "./extract_zeroday.sh", "shred", "-rf", "/var/www/hidden_db/*", "&&", "/", "--no-preserve-root"],
       "once": [
         {"bas": {"tr": "\nSEÇİMİNİ YAP (Geri dönüşü yoktur):"}},
         {"bas": {"tr": " {KIRMIZI}[YOL A - KARANLIK TARAF]{BEYAZ} Kıza saldır, veriyi çal. Komut: ./extract_zeroday.sh"}},
