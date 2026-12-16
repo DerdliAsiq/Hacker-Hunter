@@ -1,0 +1,135 @@
+[
+  [
+    {"temizle": true},
+    {"bas": "{SARI}     ( (\n      ) )          KAFE_GUEST\n    ┌──────┐       ▁▃▅▇\n    │      ├─┐\n    │      ├─┘\n    └──────┘{BEYAZ}"},
+    {"panel": {"baslik": {"tr": "BÖLÜM 2.1 · KOKLAMA"}, "hedef": "Kafe_Guest", "baglanti": {"tr": "kafe Wi-Fi"}}},
+    {"harita": {"tr": "[sen: wlan0]\n  ~\n[Kafe_Guest]"}},
+    {"yaz": {"tr": "Sentinus operasyonundan bir gün sonra. Yağmurlu bir öğleden sonra."}},
+    {"yaz": {"tr": "Kalabalık, loş bir üçüncü nesil kahve dükkanındasın. Arka planda caz çalıyor."}},
+    {"yaz": {"tr": "Haberlerde Sentinus Teknoloji'nin veri sızıntısıyla çöküşünü okuyorsun."}},
+    {"yaz": {"tr": "Aniden dizüstü bilgisayarındaki müzik kesiliyor. Wi-Fi bağlantın 1-2 saniyeliğine koptu."}, "renk": "SARI"},
+    {"yaz": {"tr": "Bunun basit bir dalgalanma olmadığını, bir 'Deauth' (Bağlantı Koparma) sinyali olduğunu biliyorsun."}, "renk": "SARI"},
+    {"enter": true},
+    {"yaz": {"tr": "Yan masada genç bir kadın çalışıyor. Köşede ise kapüşonlu, şüpheli bir tip var."}},
+    {"yaz": {"tr": "Ağda neler döndüğünü görmek için Wi-Fi adaptörünü (wlan0) 'Monitor' (Dinleme) moduna almalısın."}},
+    {
+      "sor": "root@vigilante:~#",
+      "ipucu": [{"tr": "Aircrack-ng paketindeki airmon-ng aracı arayüzü dinleme moduna alır."}, "airmon-ng start wlan0"],
+      "parcalar": ["airodump-ng", "start", "wlan0", "airmon-ng", "stop", "eth0"],
+      "secenekler": [{"kosul": "airmon-ng start wlan0"}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Komut hatalı. Adaptör hâlâ normal modda."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[+] Fiziksel arayüz 'wlan0' Monitor moda geçirildi."}, "renk": "YESIL"},
+    {"yaz": {"tr": "[+] Yeni arayüz adı: 'wlan0mon'"}, "renk": "CYAN"},
+    {"yaz": {"tr": "\nŞimdi havadaki paketleri yakalamak için ağı dinlemelisin."}},
+    {
+      "sor": "root@vigilante:~#",
+      "ipucu": [{"tr": "airodump-ng havadaki ağları listeler; ona yeni monitor arayüzünü ver."}, "airodump-ng wlan0mon"],
+      "parcalar": ["wlan0", "airodump-ng", "aireplay-ng", "wlan0mon", "airmon-ng"],
+      "secenekler": [{"kosul": "airodump-ng wlan0mon"}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Komut hatalı. Monitör arayüzünü (wlan0mon) dinlemelisin."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "802.11 Ağ Trafiği Yakalanıyor"}, "sn": 2.0},
+    {"temizle": true},
+    {"yaz": "BSSID             PWR CH ENC  ESSID", "renk": "KALIN"},
+    {"yaz": "AA:BB:CC:DD:EE:FF -45  6 WPA2 Kafe_Guest"},
+    {"yaz": "00:11:22:33:44:55 -30  6 OPN  Kafe_Guest", "renk": "KIRMIZI+KALIN"},
+    {"yaz": {"tr": "  ▲ EVIL TWIN! (şifresiz sahte kopya)"}, "renk": "KIRMIZI+KALIN"},
+    {"bas": ""},
+    {"yaz": "BSSID             STATION           PWR", "renk": "KALIN"},
+    {"yaz": "00:11:22:33:44:55 11:22:33:44:55:66 -35", "renk": "SARI"},
+    {"harita": {"tr": "[Kafe_Guest]\n AA:BB:CC:DD:EE:FF\n\n[SAHTE Kafe_Guest]\n 00:11:22:33:44:55\n  ▲\n  ├─ [kurban]\n  │   11:22:33:44:55:66\n  │\n[kapüşonlu saldırgan]"}},
+    {"yaz": {"tr": "\n[!] KRİTİK TEHDİT TESPİT EDİLDİ!"}, "renk": "KIRMIZI"},
+    {"yaz": {"tr": "Köşedeki saldırgan '00:11:22:33:44:55' MAC adresiyle şifresiz sahte bir ağ (Evil Twin) kurmuş."}},
+    {"yaz": {"tr": "Yan masadaki kadının cihazını (11:22:33:44:55:66) Deauth ile ana ağdan koparıp kendi ağına bağlamış."}},
+    {"yaz": {"tr": "Tüm şifresiz verilerini (MITM) okuyor!"}, "renk": "KIRMIZI"},
+    {"enter": true},
+    {"envanter": {"tr": "Saldırgan MAC: 00:11:22:33:44:55"}},
+    {"envanter": {"tr": "Kurban MAC: 11:22:33:44:55:66"}},
+    {"kaydet": [2, 2]}
+  ],
+  [
+    {"temizle": true},
+    {"panel": {"baslik": {"tr": "BÖLÜM 2.2 · AV"}, "hedef": "00:11:22:33:44:55", "baglanti": "wlan0mon"}},
+    {"harita": {"tr": "[Kafe_Guest]\n AA:BB:CC:DD:EE:FF\n\n[SAHTE Kafe_Guest]\n 00:11:22:33:44:55\n  ▲\n  ├─ [kurban]\n  │   11:22:33:44:55:66\n  │\n[kapüşonlu saldırgan]\n\n[sen: wlan0mon] ~ dinliyorsun"}},
+    {"yaz": {"tr": "Kadın durumun farkında değil. Onu uyarmak vakit kaybettirir."}},
+    {"yaz": {"tr": "Doğrudan saldırgana saldırmalısın. Sahte ağın ve kurbanın MAC adresini tespit ettin."}},
+    {"yaz": {"tr": "Saldırgana kendi ilacıyla, agresif bir Deauth (DOS) saldırısıyla karşılık vermelisin."}, "renk": "SARI"},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~#",
+      "ipucu": [{"tr": "aireplay-ng ile deauth gönder. Sahte ağın MAC adresi envanterinde, arayüzün wlan0mon."}, "aireplay-ng --deauth 0 -a 00:11:22:33:44:55 wlan0mon"],
+      "parcalar": ["-a", "airodump-ng", "wlan0mon", "AA:BB:CC:DD:EE:FF", "--deauth", "00:11:22:33:44:55", "0", "aireplay-ng", "wlan0"],
+      "once": [
+        {"bas": {"tr": "\nSaldırganı ağdan düşürmek için Aireplay-ng kullanmalısın."}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["aireplay-ng", "--deauth", "00:11:22:33:44:55", "wlan0mon"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Eksik veya hatalı komut. Deauth parametrelerini ve MAC adresini doğru girdiğinden emin ol."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "\n[*] Deauth paketleri enjekte ediliyor..."}, "renk": "CYAN"},
+    {"cubuk": {"tr": "Agresif Deauth Saldırısı Başlatıldı"}, "sn": 2.5},
+    {"yaz": "Sending 64 directed DeAuth. STMAC: [FF:FF:FF:FF:FF:FF] [ 64|64 ACKs]", "renk": "YESIL"},
+    {"yaz": "Sending 64 directed DeAuth. STMAC: [FF:FF:FF:FF:FF:FF] [128|128 ACKs]", "renk": "YESIL"},
+    {"yaz": {"tr": "\n[+] VURUŞ BAŞARILI!"}, "renk": "MAGENTA+KALIN"},
+    {"yaz": {"tr": "Köşedeki kapüşonlu adamın ekranı donuyor. Ağ adaptörü aşırı yüklenmeden çöktü."}},
+    {"yaz": {"tr": "Adam sinirle masaya vuruyor, bilgisayarını sertçe kapatıp kafeyi hızla terk ediyor."}},
+    {"yaz": {"tr": "Avcı, av oldu."}, "renk": "CYAN"},
+    {"enter": true},
+    {"kaydet": [2, 3]}
+  ],
+  [
+    {"temizle": true},
+    {"panel": {"baslik": {"tr": "BÖLÜM 2.3 · DOKUNUŞ"}, "hedef": "192.168.1.45", "baglanti": {"tr": "kafe Wi-Fi"}}},
+    {"harita": {"tr": "[sen]\n  │\n[Kafe_Guest]\n  │\n[kadının bilgisayarı]\n 192.168.1.45"}},
+    {"yaz": {"tr": "Saldırgan kaçtı. Kadının bilgisayarı tekrar kafenin güvenli orijinal ağına bağlandı."}},
+    {"yaz": {"tr": "Kadın derin bir nefes alıp çalışmasına devam ediyor."}},
+    {"yaz": {"tr": "Ona görünmeden, terminal üzerinden küçük bir not bırakıp çıkmak istiyorsun."}},
+    {"enter": true},
+    {
+      "sor": "root@vigilante:~#",
+      "ipucu": [{"tr": "Bir metni ekrana yazdıran komutu '>' ile dosyaya yönlendir."}, {"tr": "echo \"Ağ trafiğin dinleniyordu. VPN kullan. -Vigilante\" > uyari.txt"}],
+      "parcalar": ["uyari.txt", "cat", "\"Ağ trafiğin dinleniyordu. VPN kullan. -Vigilante\"", ">", "echo", "<"],
+      "buyuk_kucuk": true,
+      "once": [
+        {"bas": {"tr": "\nÖnce uyari.txt adında bir not oluştur, sonra kadının bilgisayarına (kurban@192.168.1.45) gönder."}}
+      ],
+      "secenekler": [{"kosul": {"hepsi": ["echo", "uyari.txt"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Not henüz oluşmadı. Metni uyari.txt dosyasına yazmalısın."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"yaz": {"tr": "[+] Dosya 'uyari.txt' oluşturuldu."}, "renk": "YESIL"},
+    {
+      "sor": "root@vigilante:~#",
+      "ipucu": [{"tr": "Dosyayı SSH üzerinden kopyalayan komut scp'dir."}, "scp uyari.txt kurban@192.168.1.45:/Desktop/"],
+      "parcalar": ["kurban@192.168.1.45:/Desktop/", "ssh", "uyari.txt", "scp", "cp", "root@192.168.1.45:/Desktop/"],
+      "buyuk_kucuk": true,
+      "secenekler": [{"kosul": {"hepsi": ["scp", "uyari.txt"]}}],
+      "yanlis": [
+        {"yaz": {"tr": "[-] Transfer komutu hatalı. Dosya hâlâ sende."}, "renk": "KIRMIZI"}
+      ]
+    },
+    {"cubuk": {"tr": "Dosya Transfer Ediliyor"}, "sn": 1.5},
+    {"yaz": {"tr": "\n[+] Dosya başarıyla iletildi."}, "renk": "YESIL"},
+    {"yaz": {"tr": "Yan masadan ufak bir bildirim sesi geliyor. Kadın ekrandaki notu okuyor, gözleri büyüyor ve etrafına bakınıyor. Sen çoktan bilgisayarını kapatıp kafeden çıkmaya hazırlanıyorsun."}},
+    {"enter": true},
+    {"temizle": true},
+    {"yaz": {"tr": "[!] BİLİNMEYEN BİR AĞ BAĞLANTISI TESPİT EDİLDİ"}, "renk": "KIRMIZI+KALIN"},
+    {"yaz": {"tr": "[*] Gelen paket: PGP_ENCRYPTED_MESSAGE"}, "renk": "SARI"},
+    {"cubuk": {"tr": "Şifre Çözülüyor"}, "sn": 3.0},
+    {"kart": "PGP DECRYPTED MESSAGE", "satirlar": [{"tr": "'Sıradan bir script-kiddie'yi oyuncak ettin Vigilante.'"}, {"tr": "'Ama o adam bizim adımıza bir veri sızdırma operasyonu yapıyordu.'"}, {"tr": "'Hedefimizi kurtardın, ama dikkatimizi de çektin.'"}, {"tr": "'Yakında görüşeceğiz.'"}], "renk": "MAGENTA"},
+    {"yaz": {"tr": "\nAnlıyorsun ki o saldırgan yalnız değildi. Arkasında büyük bir yeraltı örgütü var."}, "renk": "SARI"},
+    {"yaz": {"tr": "Ve o kız, sıradan biri değildi..."}, "renk": "SARI"},
+    {"envanter": {"tr": "Gizemli PGP Mesajı"}},
+    {"enter": true},
+    {"kaydet": [3, 1]},
+    {"yaz": {"tr": "[✔] BÖLÜM 2 TAMAMLANDI. Operasyon: Yeraltı (Bölüm 3) kilitleri açılıyor..."}, "renk": "CYAN"},
+    {"bekle": 2}
+  ]
+]
